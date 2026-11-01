@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.0", VERSION_FECHA = "30 oct 2026";
+const VERSION = "6.1", VERSION_FECHA = "1 nov 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -2791,6 +2791,8 @@ const CUAD = {
 const CARAS = {ok:{t:"Al día", c:"var(--ok)"}, hoy:{t:"Toca hoy", c:"#E2B93B"}, atr:{t:"Atrasado", c:"#EE8A3C"}, mal:{t:"Se te pasó", c:"var(--bad)"}, gris:{t:"Fuera de la cartera", c:"var(--muted)"}};
 const S3_RES = [["INTERESADO","Respondió · interesado","v",2],["VISITA","Agendó visita","v",1],["SIN_RESPUESTA","Sin respuesta","",0],["COMPRO","Ya compró","",0],["NO_INTERESA","No le interesa","",0],["EQUIVOCADO","Número equivocado","",0]];
 let S3 = {pila:[{p:"inicio"}], vend:"", bloque:null, q:"", orden:"peor", modelo:"", hoja:0, bq:""};
+/** ¿Ya se aplicó el reinicio? (los aprobados que se importaron antes, folios ASE-, no cuentan) */
+const reinicioHecho = () => CLIENTES.some(c=>c.ruta_estado && !/^ASE-/i.test(String(c.folio||"")));
 const seg3Activo = () => !!SES && (SES.rol==="GERENTE" || ((CFG&&CFG.campanas)||{}).segNuevo==="TODOS");
 const enCartera = c => ["RUTA","RESPONDIO"].includes(c.ruta_estado) && !!CUAD[c.ruta_carril];
 const atraso = c => c.prox ? hoyN()-diaN(c.prox) : -1;
@@ -2891,7 +2893,7 @@ function s3Inicio(){
   const cuenta = {ok:0,hoy:0,atr:0,mal:0}; cart.forEach(c=>cuenta[carita(c)]++);
   const contesto = cart.filter(c=>c.ruta_estado==="RUTA" && c.ultimo && hoyN()-diaN(c.ultimo)<=3 && (c.intentos||0)>0);
   const u = yo(), d = new Date();
-  const sinReinicio = !CLIENTES.some(c=>c.ruta_estado);
+  const sinReinicio = !reinicioHecho();
   return `${s3Barra()}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div><div class="sv-muted">${esc(d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"}))}</div><h1 class="s3-h1">Hola, ${esc(pila(u.nombre))}</h1></div>
       <button type="button" class="btn btn-sec btn-chico" id="s3NoEres" style="min-height:44px">${esVista()?"Volver a mi vista":"¿No eres tú?"}</button></div>
@@ -3575,7 +3577,7 @@ function htmlReinicio(){
   const lista = (t, xs) => xs && xs.length ? `<details class="sv-det"><summary>${t} · ${xs.length}</summary><div class="sv-muted" style="white-space:pre-line">${xs.map(esc).join("\n")}</div></details>` : "";
   const activo = ((CFG&&CFG.campanas)||{}).segNuevo==="TODOS";
   return `<div class="sv-card"><div class="sv-sec">Seguimiento · reinicio del 1 de noviembre</div>
-    ${CLIENTES.some(c=>c.ruta_estado) && !R ? `<div class="sv-muted">El reinicio ya se aplicó.</div>` : `
+    ${reinicioHecho() && !R ? `<div class="sv-muted">El reinicio ya se aplicó.</div>` : `
     <div class="sv-muted" style="margin-bottom:8px">Sube el reporte de aprobados de VentoCredit (agencia 25) y el de aprobados fuera del cotizador. Puedes elegir varios archivos. Primero ves el conteo; se respaldan SEGUIMIENTO y CONTACTOS antes de escribir.</div>
     <input type="file" id="reiArchivos" accept=".xlsx,.xls,.csv" multiple style="width:100%;min-height:44px">
     ${REI.archivos.length?`<div class="sv-muted" style="margin-top:6px">${REI.archivos.map(esc).join(" · ")} · ${REI.filas.length} renglones</div>`:""}
