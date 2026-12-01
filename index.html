@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.1", VERSION_FECHA = "1 nov 2026";
+const VERSION = "6.2", VERSION_FECHA = "1 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -2824,7 +2824,9 @@ function motivoCara(c){
 function claveMsg(c){
   if(c.ruta_estado==="RESPONDIO") return "LIBRE";
   const n = c.ruta_paso==="WA2" ? 2 : 1;
-  if(c.ruta_carril==="SHOWROOM") return n===1 ? "PASO_1" : (c.forma_pago==="MAXIKASH" ? "PASO_5_SIN_POLIZA" : "PASO_5");
+  // v6.2: quien cotizó hace menos de 15 días conserva los mensajes de Showroom aunque el cambio de mes lo pase a Pasadas
+  const cotizoHace = hoyN() - (diaN(c.base||c.fecha) ?? -9999);
+  if(c.ruta_carril==="SHOWROOM" || (c.ruta_carril==="PASADAS" && cotizoHace < 15)) return n===1 ? "PASO_1" : (c.forma_pago==="MAXIKASH" ? "PASO_5_SIN_POLIZA" : "PASO_5");
   if(c.ruta_carril==="APROBADOS") return "APROB_"+n;
   return n===1 ? "REACTIVACION" : "PASO_30";
 }
@@ -3653,7 +3655,7 @@ async function accionCerrarOla(k, ola, conf){
 }
 function htmlGerHerramientas(mesSel){
   const V = VENTAS[mesSel]||{}, revisar = (V.ventas||[]).filter(v=>v.mes===mesSel && mismoDiaVenta(v));
-  return `${htmlReinicio()}${htmlImportarVC()}
+  return `
     <div class="sv-card"><div class="sv-sec">Buscar cotización</div>
       <div class="sv-search">⌕<input id="gerBusca" type="search" placeholder="Nombre del cliente o WhatsApp…" autocomplete="off"></div>
       <div id="gerBuscaRes" class="sv-res-busca"><div class="sv-muted">Escribe al menos 3 letras.</div></div></div>
@@ -4042,9 +4044,8 @@ function pintarGerencia(){
   $("gerCuerpo").innerHTML =
     bloque("hoy", "1 · Hoy", htmlGerHoy(reales)) +
     bloque("mes", "2 · El mes", htmlGerMes(reales, mesSel, motivos)) +
-    bloque("camp", "3 · Campañas", htmlCampanas()) +
-    bloque("herr", "4 · Herramientas", htmlGerHerramientas(mesSel) + cruceHTML) +
-    bloque("det", "5 · Detalle", detalleHTML);
+    bloque("herr", "3 · Herramientas", htmlGerHerramientas(mesSel) + cruceHTML) +
+    bloque("det", "4 · Detalle", detalleHTML);
 }
 async function accionGerencia(accion, datos, boton){
   if(boton) boton.disabled=true;
