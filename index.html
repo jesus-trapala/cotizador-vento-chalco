@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.2", VERSION_FECHA = "1 dic 2026";
+const VERSION = "6.3", VERSION_FECHA = "3 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -3710,6 +3710,10 @@ function instalarEventosGer(){
 /* ═══════════ mensajes (plantillas de CONFIGURACION) ═══════════ */
 const plantillas = () => (CFG && CFG.plantillas && CFG.plantillas.length) ? CFG.plantillas
   : [{clave:"LIBRE", nombre:"Mensaje en blanco", texto:"Hola {nombre}, soy {vendedor} de Vento Chalco. "}];
+/* v6.3: obsequios para WhatsApp, con acentos. La póliza no se lista aquí: la menciona {poliza} (y con Maxikash no se menciona). */
+const OBS_MSG = {"PORTACELULAR":"portacelular", "TAILBOX (CAJA PORTA CASCO)":"tailbox (caja porta casco)",
+  "KIT BASICO DE HERRAMIENTAS":"kit básico de herramientas", "GARANTIA 3 AÑOS O 33,000 KM":"garantía de 3 años o 33,000 km"};
+const obsequiosMsg = nombres => nombres.filter(n=>!/^POLIZA/i.test(n)).map(n=>OBS_MSG[n] || n.toLowerCase());
 function varsDe(c){
   const A=(CFG&&CFG.argumentos)||{};
   const nombresObs=String(c.obsequios||"").split("|").map(s=>s.trim()).filter(Boolean);
@@ -3720,7 +3724,7 @@ function varsDe(c){
     nombre:pila(c.nombre), vendedor:pila(c.vendedor), modelo:modeloCorto(c),
     total:money(c.total), enganche:money(c.enganche), pago_semanal:money(c.pago_semanal),
     plazo_semanas:c.plazo_semanas||"", plazo_msi:c.plazo_msi||"", mensualidad:money(c.mensualidad),
-    obsequios:listaY(nombresObs.map(s=>s.toLowerCase())), valor_obsequios:money(valObs),
+    obsequios:listaY(obsequiosMsg(nombresObs)), valor_obsequios:money(valObs),
     poliza: c.forma_pago==="VENTO CREDIT" ? (A.POLIZA_VENTOCREDIT||"") : c.forma_pago==="MAXIKASH" ? "" : (A.POLIZA_CONTADO||""),
     requisitos:listaY(requisitosDe(c.forma_pago).map(minus)),
     tiempo_entrega:String(c.tiempo_entrega||"").toLowerCase(), vigencia:c.vigencia?fecha(new Date(c.vigencia)):"",
