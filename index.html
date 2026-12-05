@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.3", VERSION_FECHA = "3 dic 2026";
+const VERSION = "6.4", VERSION_FECHA = "5 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -1916,6 +1916,7 @@ const ICO = {
   eva:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
   exp:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
   pre:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
   candado:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
 };
 const HERRAMIENTAS = [
@@ -1926,7 +1927,8 @@ const HERRAMIENTAS = [
   {k:"CHECKLIST ENTREGA", t:"Entregas", d:"Checklist de entrega de unidad", c:"var(--m-pilot)",  i:"ent", url:"https://jesus-trapala.github.io/reportes-agencia-chalco/checklist-entrega.html"},
   {k:"EVALUACIONES", t:"Evaluaciones", d:"Evaluación de asesores",     c:"var(--m-resenas)",     i:"eva", url:"https://jesus-trapala.github.io/evaluaciones-vento/"},
   {k:"EXPEDIENTES", t:"Expedientes",  d:"Revisión de expedientes",     c:"var(--m-expedientes)", i:"exp", url:"https://jesus-trapala.github.io/expedientes-vento/"},
-  {k:"PRECIADORES", t:"Preciadores",  d:"Imprimir preciadores del piso", c:"var(--m-hoy)",       i:"pre", url:"https://jesus-trapala.github.io/preciadores-vento/chalco/"}
+  {k:"PRECIADORES", t:"Preciadores",  d:"Imprimir preciadores del piso", c:"var(--m-hoy)",       i:"pre", url:"https://jesus-trapala.github.io/preciadores-vento/chalco/"},
+  {k:"PLAN DICIEMBRE", t:"Plan de diciembre", d:"Qué publicar hoy, con textos listos", c:"var(--m-racha)", i:"cal", url:"plan-diciembre.html"}
 ];
 const RUTA_HERR = {vCot:"COTIZADOR", vSeg:"SEGUIMIENTO", vGer:"GERENCIA"};
 function permiso(k){

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan de diciembre – Chalco</title>
+<style>
+  :root{--bg:#f5f5f4;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--acc:#c8102e;--acc2:#fde8eb;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+  header{background:var(--ink);color:#fff;padding:14px 16px}
+  header h1{margin:0;font-size:18px}
+  header p{margin:2px 0 0;font-size:13px;color:#d6d3d1}
+  nav.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav.tabs button{flex:1;padding:12px 4px;border:0;background:none;font-size:14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+  nav.tabs button.on{color:var(--acc);border-color:var(--acc)}
+  main{max-width:760px;margin:0 auto;padding:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  .daynav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .daynav button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-size:16px}
+  .daynav .lbl{flex:1;text-align:center;font-weight:700}
+  .daynav .lbl small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+  .stage{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);font-weight:700}
+  h2{margin:4px 0 6px;font-size:22px}
+  .moto{font-size:15px;color:var(--mute)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;background:#f5f5f4;border:1px solid var(--line)}
+  .tag.hot{background:var(--acc2);border-color:#f8c6ce;color:var(--acc)}
+  .ojo{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}
+  h3{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+  .who{font-size:12px;font-weight:700;color:var(--acc)}
+  .item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+  .item:first-of-type{border-top:0}
+  .item .t{flex:1;font-size:15px;white-space:pre-line}
+  .item .k{font-size:12px;color:var(--mute);display:block;margin-bottom:2px}
+  .cp{flex:none;border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700}
+  .cp.done{background:var(--ok);border-color:var(--ok);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .grid .hd{font-size:11px;text-align:center;color:var(--mute);font-weight:700;padding:4px 0}
+  .grid button{min-width:0;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:15px;font-weight:700;padding:2px;position:relative}
+  .grid button small{display:block;font-size:9px;font-weight:600;color:var(--mute);line-height:1.1}
+  .grid button.today{border:2px solid var(--acc)}
+  .grid button.sel{background:var(--acc);color:#fff}
+  .grid button.sel small{color:#fde8eb}
+  .grid .off{aspect-ratio:1/1}
+  .legend{font-size:12px;color:var(--mute);margin-top:8px}
+  .s1{background:#eff6ff}.s2{background:#f0fdf4}.s3{background:#fef2f2}.s4{background:#faf5ff}
+  ul.chk{list-style:none;padding:0;margin:0}
+  ul.chk li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+  ul.chk li:first-child{border-top:0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:6px 4px;border-top:1px solid var(--line)}
+  th{color:var(--mute);font-size:12px}
+  td.r,th.r{text-align:right}
+  .foot{font-size:12px;color:var(--mute);text-align:center;padding:10px 0 24px}
+  .hide{display:none}
+  .banner{background:var(--acc);color:#fff;border-radius:10px;padding:10px;margin-bottom:12px;font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="./#inicio" style="color:#fff;font-size:13px;text-decoration:none;opacity:.85">← Inicio</a>
+  <h1>Plan de diciembre · VENTO CHALCO</h1>
+  <p>Del 6 al 30 de diciembre · Enseñanza Técnica 5, Chalco Centro</p>
+</header>
+<nav class="tabs">
+  <button data-v="hoy" class="on">Hoy</button>
+  <button data-v="cal">Calendario</button>
+  <button data-v="rut">Rutina</button>
+  <button data-v="pre">Precios</button>
+</nav>
+<main>
+  <section id="v-hoy">
+    <div id="banner" class="banner hide"></div>
+    <div class="daynav">
+      <button id="prev" aria-label="Día anterior">‹</button>
+      <div class="lbl" id="dlbl"></div>
+      <button id="next" aria-label="Día siguiente">›</button>
+    </div>
+    <div id="day"></div>
+  </section>
+  <section id="v-cal" class="hide">
+    <div class="card">
+      <h3>Diciembre 2026</h3>
+      <div class="grid" id="grid"></div>
+      <div class="legend">Toca un día para ver qué se publica. <b>D</b> = difusión · <b>T</b> = TikTok extra.</div>
+    </div>
+    <div class="card">
+      <h3>Etapas</h3>
+      <table>
+        <tr><td class="s1">6–12</td><td><b>Arranque:</b> tu aguinaldo ya tiene destino. Se mide la constancia.</td></tr>
+        <tr><td class="s2">13–19</td><td><b>Ya cayó el aguinaldo.</b> Arranca la pauta si ganamos el premio.</td></tr>
+        <tr><td class="s3">20–25</td><td><b>Estrénala en Navidad.</b> Entrega inmediata y apartado.</td></tr>
+        <tr><td class="s4">26–30</td><td><b>Remate de fin de año.</b> Sacar las motos con más días en piso.</td></tr>
+      </table>
+    </div>
+  </section>
+  <section id="v-rut" class="hide">
+    <div class="card">
+      <h3>Gerente · todos los días</h3>
+      <ul class="chk">
+        <li>1 publicación en el muro con el tema del día (lun, mié y vie es reel de 15–30 seg)</li>
+        <li>2 historias: la moto del día y una para conversar</li>
+        <li>TikTok: los mismos reels + mar y vie un video de entrega o del piso</li>
+        <li>En cada entrega, el cliente escanea el QR de reseñas</li>
+        <li>Contestar mensajes y comentarios en menos de 15 min</li>
+        <li><b>Evidencia al grupo regional antes de las 7 pm</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cada asesor · todos los días</h3>
+      <ul class="chk">
+        <li>3 estados de WhatsApp: mañana, mediodía y noche</li>
+        <li>5 publicaciones en Marketplace y grupos de Chalco</li>
+        <li>Difusión a su lista solo los días marcados</li>
+        <li>Cada lead a Pilot el mismo día</li>
+        <li>Foto de cada entrega al gerente</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Horarios</h3>
+      <table>
+        <tr><td><b>8–9 am</b></td><td>Estado 1 y Marketplace</td></tr>
+        <tr><td><b>1–2 pm</b></td><td>Estado 2, primera historia y TikTok</td></tr>
+        <tr><td><b>7–9 pm</b></td><td>Muro o reel, segunda historia, estado 3 y difusión</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Toda publicación lleva</h3>
+      <ul class="chk">
+        <li>Foto real del piso (nada de catálogo)</li>
+        <li>Precio y mensualidad</li>
+        <li>VENTO CHALCO · Enseñanza Técnica 5, Chalco Centro</li>
+        <li>WhatsApp: 56 5233 1015 · 22 0488 1594</li>
+        <li>"Escríbenos" o "Apártala hoy"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Premio a la constancia</h3>
+      <p style="margin:0;font-size:15px">Evidencia <b>6 de 7 días del 6 al 12</b> = $300 al mes de pauta desde el domingo 13. Corte cada domingo: si dejamos de cumplir, se pausa.</p>
+    </div>
+  </section>
+  <section id="v-pre" class="hide">
+    <div class="card">
+      <h3>Precios · Lista Diciembre 1</h3>
+      <div id="ptable"></div>
+      <div class="legend">Mensualidad a 12 MSI con tarjetas participantes. Semanal con VentoCredit a 142 semanas, válido al 16 de diciembre, sujeto a autorización. Antes de publicar, revisa que la moto siga en piso.</div>
+    </div>
+  </section>
+  <div class="foot">VENTO CHALCO · Región 23 · Precios de la Lista Diciembre 1</div>
+</main>
+<script>
+const WA = "56 5233 1015 · 22 0488 1594";
+const FIRMA = "📍 VENTO CHALCO · Enseñanza Técnica 5, Chalco Centro\n📲 WhatsApp " + WA;
+// modelo: [contado, mensualidad 12 MSI, semanal VentoCredit o null, grupo, piezas]
+const P = {
+  "OVNI 200":[25999,2462,null,"Héroe",6],
+  "TERRA 200 DS":[23999,2273,null,"Héroe",5],
+  "STORM 300 2.0":[39999,3788,null,"Héroe",5],
+  "ROCKETMAN 300 PL":[33999,3220,null,"Héroe",5],
+  "FALKON 250":[30999,2936,null,"Héroe",4],
+  "COUGAR 250":[26999,2557,null,"Héroe",2],
+  "PHANTOM S 200":[24999,2367,379,"Héroe",2],
+  "CYCLONE 210":[25999,2462,394,"Héroe",2],
+  "BLAST 125":[15499,1468,234,"Gancho",1],
+  "RUDA 170":[18999,1799,284,"Gancho",1],
+  "AXUS 200":[19999,1894,null,"Gancho",1],
+  "SPIRIT 170":[20999,1989,null,"Gancho",2],
+  "INTREPID SX 125":[20999,1989,null,"Gancho",1],
+  "TERRA 170 DS":[21999,2083,null,"Gancho",2],
+  "RUDA 200":[21999,2083,null,"Gancho",2],
+  "TORNADO 300":[30999,2936,464,"Remate",3],
+  "OVNI 170":[24499,2320,371,"Remate",2],
+  "NITROX 300 T3":[38999,3693,589,"Remate",1],
+  "STREETROD 170":[25999,2462,389,"Remate",1]
+};
+const REMATE = ["TORNADO 300","OVNI 170","STREETROD 170","NITROX 300 T3"];
+const m = n => "$" + n.toLocaleString("es-MX");
+function precio(mod, dia){
+  const p = P[mod]; if(!p) return "";
+  let s = m(p[0]) + " de contado o " + m(p[1]) + " al mes a 12 MSI";
+  if(p[2] && dia <= 16) s += " (o " + m(p[2]) + " a la semana con VentoCredit*)";
+  return s;
+}
+function mkt(mod, dia){
+  const p = P[mod]; if(!p) return null;
+  let t = "🏍️ " + mod + "\n💰 " + m(p[0]) + " de contado\n💳 " + m(p[1]) + " al mes a 12 MSI con tarjetas participantes";
+  if(p[2] && dia <= 16) t += "\n🗓️ o " + m(p[2]) + " a la semana con VentoCredit, solo INE y celular*";
+  t += "\n\n" + FIRMA + "\n¡Escríbenos y apártala hoy!";
+  if(p[2] && dia <= 16) t += "\n\n*Sujeto a autorización. Válido al 16 de diciembre.";
+  return t;
+}
+// Calendario. f = formato de la página, d = difusión, t = TikTok extra
+const D = {
+ 6:{e:1,tema:"Preparación",moto:"TERRA 200 DS",f:"FOTO",pag:"Diciembre llegó con el piso lleno. Ven a escoger la tuya.",pagNota:"Foto del piso completo",his:["Encuesta: ¿Qué moto te llevarías con tu aguinaldo?","Horario de diciembre de la agencia"],est:["Ya estoy listo para atenderte en diciembre 🎄","TERRA 200 DS a $23,999 de contado","Pregúntame por crédito: solo INE y celular"],mp:["TERRA 200 DS","OVNI 200","BLAST 125"],ojo:"Subir fotos al catálogo de WhatsApp Business y abrir el TikTok de la agencia."},
+ 7:{e:1,tema:"Tu aguinaldo rinde en VENTO",moto:"TERRA 200 DS",f:"REEL",d:1,pag:"Tu aguinaldo rinde: TERRA 200 DS en $23,999 de contado.",pagNota:"Recorrido de 20 seg de la TERRA 200 DS",his:["TERRA 200 DS con precio y botón de Envíame mensaje","Caja de preguntas: ¿Qué quieres saber del crédito?"],est:["TERRA 200 DS 🏍️","$2,273 al mes a 12 MSI","Así entregamos esta semana (foto de una entrega)"],mp:["TERRA 200 DS","TERRA 200 DS","TERRA 200 DS","RUDA 200","AXUS 200"]},
+ 8:{e:1,tema:"El precio más bajo del piso",moto:"BLAST 125",f:"FOTO",t:1,pag:"BLAST 125 desde $15,499 de contado. La más barata de la agencia.",his:["Antes y después: de $23,999 a $15,499","Cuenta regresiva: faltan 12 días para el aguinaldo"],est:["BLAST 125 a $15,499 🔥","RUDA 170 a $18,999","Dime cuánto te dan de aguinaldo y te digo qué moto te alcanza"],mp:["BLAST 125","RUDA 170","SPIRIT 170"],ojo:"Solo hay 1 BLAST 125. Si se vende, ese lugar lo toma la RUDA 170."},
+ 9:{e:1,tema:"Págala en mensualidades",moto:"OVNI 200",f:"REEL",d:1,pag:"OVNI 200: tuya desde $2,462 al mes a 12 MSI.",pagNota:"OVNI 200 en movimiento",his:["¿Cuánto gastas al mes en pasajes? Haz cuentas.","Encuesta: ¿de qué color te gusta la OVNI 200?"],est:["OVNI 200 🏍️","TERRA $2,273 · OVNI $2,462 · COUGAR $2,557 al mes","Con INE y celular empezamos tu trámite"],mp:["OVNI 200","COUGAR 250","CYCLONE 210"]},
+ 10:{e:1,tema:"Entregas de la semana",moto:"Clientes con su moto",f:"CARRUSEL",pag:"Ellos ya estrenaron. ¿Sigues tú?",pagNota:"Fotos de clientes con su moto nueva (con su permiso)",his:["Video corto de una entrega","Si ya estrenaste, escanea nuestro QR de reseñas ⭐"],est:["Así entregamos hoy 🎉 (foto de una entrega)","Así de rápido sale tu moto","Requisitos: solo INE y celular"],mp:["TERRA 200 DS","FALKON 250","PHANTOM S 200"],ojo:"Pedir reseña con el QR en cada entrega."},
+ 11:{e:1,tema:"Para trabajar y pasear",moto:"FALKON 250",f:"REEL",d:1,t:1,pag:"FALKON 250: para el trabajo entre semana y la rodada del domingo. $30,999.",pagNota:"FALKON 250 en camino",his:["Detalles de la FALKON 250: motor, asiento y cajuela","Este fin de semana te esperamos"],est:["FALKON 250 🏍️","Ideal para reparto y trabajo","Mañana estamos abiertos"],mp:["FALKON 250","ROCKETMAN 300 PL","STORM 300 2.0"],ojo:"Dejar el anuncio pagado listo y programado para el domingo 13, con OVNI 200."},
+ 12:{e:1,tema:"Día de la Virgen de Guadalupe",moto:"COUGAR 250",f:"FOTO",pag:"Feliz 12 de diciembre. Hoy te esperamos: COUGAR 250 a $26,999.",pagNota:"Saludo del día con el horario",his:["Horario del día","COUGAR 250 con precio"],est:["Feliz día de la Virgen de Guadalupe 🌹","COUGAR 250 a $26,999","Hoy estamos abiertos"],mp:["COUGAR 250","OVNI 200","TERRA 200 DS"],ojo:"7 pm: corte de constancia. Se avisa si ganamos los $300."},
+ 13:{e:2,tema:"Arranca la pauta",moto:"OVNI 200",f:"CARRUSEL",d:1,pag:"OVNI 200: $25,999 de contado o $2,462 al mes.",pagNota:"Mismo diseño del anuncio pagado",his:["OVNI 200 con botón de mensaje","Escríbeme y te contesto al momento"],est:["OVNI 200 🏍️","$2,462 al mes a 12 MSI","Hoy domingo te atiendo"],mp:["OVNI 200","TERRA 200 DS","AXUS 200"],ojo:"Contestar en menos de 15 min todo lo que llegue del anuncio."},
+ 14:{e:2,tema:"Ya cayó el aguinaldo",moto:"TERRA 200 DS",f:"REEL",pag:"¿Ya cayó el aguinaldo? Ya sabes en qué gastarlo. TERRA 200 DS en $23,999.",his:["Encuesta: ¿Ya te cayó el aguinaldo?","TERRA 200 DS con precio"],est:["Ya cayó el aguinaldo, ¿y la moto pa' cuándo? 😎","TERRA 200 DS","Apártala con poco"],mp:["TERRA 200 DS","TERRA 200 DS","OVNI 200","FALKON 250"]},
+ 15:{e:2,tema:"Quincena + aguinaldo",moto:"RUDA 200",f:"FOTO",d:1,t:1,pag:"Quincena y aguinaldo juntos: llévate la RUDA 200 en $21,999.",his:["$2,083 al mes a 12 MSI","Requisitos: solo INE y celular"],est:["RUDA 200 🏍️","AXUS 200 a $19,999","Así entregamos hoy (foto de una entrega)"],mp:["RUDA 200","AXUS 200","SPIRIT 170"],ojo:"Usamos RUDA 200 como principal porque de AXUS 200 solo queda 1."},
+ 16:{e:2,tema:"Motos por menos de $22 mil",moto:"BLAST 125 · RUDA 170 · AXUS 200 · TERRA 170 DS",f:"REEL",pag:"Todas por menos de $22 mil: BLAST 125, RUDA 170, AXUS 200 y TERRA 170 DS.",pagNota:"Video rápido de las 4 motos",his:["Una historia por moto con su precio","Encuesta: ¿Cuál te llevas?"],est:["BLAST 125 a $15,499","RUDA 170 a $18,999","TERRA 170 DS a $21,999"],mp:["BLAST 125","RUDA 170","AXUS 200","INTREPID SX 125","TERRA 170 DS"],ojo:"Último día de los pagos semanales del volante."},
+ 17:{e:2,tema:"Últimas piezas",moto:"TORNADO 300 · NITROX 300 T3",f:"FOTO",d:1,pag:"Últimas piezas modelo 2026: TORNADO 300 a $30,999 y NITROX 300 T3 a $38,999.",his:["Quedan 3 TORNADO 300 y 1 NITROX 300 (pon las que queden)","TORNADO 300 a $30,999"],est:["TORNADO 300 🏍️","NITROX 300 T3 a $38,999","Cuando se acaben, no vuelven"],mp:["TORNADO 300","NITROX 300 T3","STREETROD 170","OVNI 170"]},
+ 18:{e:2,tema:"Posada en la agencia",moto:"CYCLONE 210",f:"REEL",t:1,pag:"Felices fiestas desde VENTO CHALCO 🎄 CYCLONE 210 a $25,999.",pagNota:"Ambiente de posada en el piso con la CYCLONE 210 al frente",his:["Mañana estamos en vivo a las 12","CYCLONE 210 con precio"],est:["Así celebramos la posada 🎉","CYCLONE 210 a $25,999","Mañana en vivo a las 12, conéctate"],mp:["CYCLONE 210","COUGAR 250","PHANTOM S 200"]},
+ 19:{e:2,tema:"En vivo desde la agencia",moto:"FALKON 250 · COUGAR 250 · STORM 300 2.0 · ROCKETMAN 300 PL",f:"EN VIVO",d:1,pag:"Estamos en vivo desde VENTO CHALCO: FALKON 250, COUGAR 250, STORM 300 2.0 y ROCKETMAN 300 PL. Pregunta lo que quieras.",pagNota:"12 pm, 10 minutos: mostrar las motos, precios y contestar preguntas",his:["En 1 hora estamos en vivo","Compartir la transmisión al terminar"],est:["En 1 hora estoy en vivo 🔴","FALKON 250 a $30,999","STORM 300 2.0 a $39,999"],mp:["FALKON 250","STORM 300 2.0","ROCKETMAN 300 PL"]},
+ 20:{e:3,tema:"Apártala hoy, llévatela en Navidad",moto:"TERRA 200 DS · OVNI 200",f:"FOTO",pag:"Apártala hoy y recógela para Navidad 🎄 TERRA 200 DS $23,999 · OVNI 200 $25,999.",his:["Cómo apartar en 3 pasos","Último día del aguinaldo: ¿ya decidiste?"],est:["Aparta tu moto hoy 🎁","TERRA 200 DS","OVNI 200"],mp:["TERRA 200 DS","OVNI 200","COUGAR 250"],ojo:"Corte semanal."},
+ 21:{e:3,tema:"El mejor regalo de Navidad",moto:"ROCKETMAN 300 PL",f:"REEL",d:1,pag:"El regalo que sí se usa todo el año 🎁 ROCKETMAN 300 Platinum a $33,999.",pagNota:"ROCKETMAN con moño",his:["Encuesta: ¿Te la regalas o la regalas?","ROCKETMAN 300 PL con precio"],est:["ROCKETMAN con moño 🎀","Regálatela esta Navidad","Así entregamos hoy (foto de una entrega)"],mp:["ROCKETMAN 300 PL","STORM 300 2.0","PHANTOM S 200"]},
+ 22:{e:3,tema:"Entrega inmediata",moto:"Fotos del piso",f:"CARRUSEL",t:1,pag:"Hay motos para llevarte hoy mismo. Ven a VENTO CHALCO.",pagNota:"Fotos del piso",his:["Video caminando por el piso","Horario del 24 y 25"],est:["Llévatela hoy 🏍️","Foto del piso","Horario de Navidad"],mp:["OVNI 200","TERRA 200 DS","STORM 300 2.0"],ojo:"Publicar el horario especial del 24 y 25 en página, estados y TikTok."},
+ 23:{e:3,tema:"Última oportunidad antes de Navidad",moto:"RUDA 200",f:"REEL",d:1,pag:"Todavía llegas a Navidad en moto. RUDA 200 a $21,999.",his:["Cuenta regresiva a Navidad","RUDA 200 con precio"],est:["RUDA 200 🏍️","$2,083 al mes","Mañana cerramos temprano"],mp:["RUDA 200","TERRA 200 DS","TERRA 170 DS"]},
+ 24:{e:3,tema:"Feliz Nochebuena",moto:"Felicitación del equipo",f:"FOTO",pag:"Feliz Nochebuena de parte de todo el equipo de VENTO CHALCO 🎄",pagNota:"Foto del equipo con el horario del día. Dejarla programada.",his:["Video corto del equipo felicitando","Horario del 24"],est:["Feliz Nochebuena 🎄","Horario del día","Te espero el 26"],mp:[],mpNota:"Solo renovar las 5 publicaciones; no hace falta subir nuevas."},
+ 25:{e:3,tema:"Feliz Navidad",moto:"Felicitación",f:"FOTO",pag:"Feliz Navidad te desea VENTO CHALCO 🎁",pagNota:"Programada desde el 24. Día ligero.",his:["Una historia programada de felicitación"],est:["Feliz Navidad 🎄"],mp:[],mpNota:"Descanso.",ojo:"La pauta sigue corriendo: los mensajes se contestan el 26 a primera hora."},
+ 26:{e:4,tema:"Arranca el remate de fin de año",moto:"OVNI 170 y motos de remate",f:"FOTO",d:1,pag:"Remate de fin de año. Últimas piezas: OVNI 170 a $24,499, TORNADO 300 a $30,999 y más.",his:["Lista de motos en remate","OVNI 170 a $24,499"],est:["Arrancó el remate 🔥","OVNI 170","TORNADO 300"],mp:REMATE,ojo:"Contestar primero los mensajes que llegaron el 24 y 25."},
+ 27:{e:4,tema:"Remate de las 2026",moto:"TORNADO 300 · NITROX 300 T3 · STREETROD 170 · BLAST 125",f:"CARRUSEL",pag:"Llévate una 2026 a precio de remate: TORNADO 300 $30,999 · NITROX 300 T3 $38,999 · STREETROD 170 $25,999 · BLAST 125 $15,499.",his:["TORNADO 300 2026 a $30,999","Quedan pocas"],est:["TORNADO 300","STREETROD 170","Pregunta por las de remate"],mp:["TORNADO 300","NITROX 300 T3","STREETROD 170","BLAST 125"],ojo:"Corte semanal."},
+ 28:{e:4,tema:"No es broma de inocentes",moto:"TERRA 200 DS",f:"REEL",d:1,pag:"No es broma: TERRA 200 DS en $23,999 😄",pagNota:"Tono ligero",his:["Encuesta: ¿Broma o precio real?","Precio real, ven por ella"],est:["No es broma de inocentes 😄","TERRA 200 DS","$2,273 al mes"],mp:["TERRA 200 DS","OVNI 200","OVNI 170"]},
+ 29:{e:4,tema:"Propósito 2027: tu moto",moto:"BLAST 125 · RUDA 170",f:"FOTO",t:1,pag:"Propósito 2027: dejar el pasaje. Desde $15,499.",his:["Caja de preguntas: ¿Cuál es tu propósito 2027?","BLAST 125 con precio"],est:["Este año sí: tu moto 🏍️","BLAST 125 a $15,499","RUDA 170 a $18,999"],mp:["BLAST 125","RUDA 170","TORNADO 300","OVNI 170"]},
+ 30:{e:4,tema:"Últimas motos a precio 2026",moto:"Entregas del mes",f:"REEL",d:1,pag:"Gracias por estrenar con nosotros en 2026 🙌 Últimas motos a precio 2026.",pagNota:"Las entregas del mes en un solo video",his:["Agradecimiento a los clientes","Últimas motos a precio 2026"],est:["Gracias por este año 🙌","Foto de las entregas del mes","Hoy es el último día del remate"],mp:REMATE,ojo:"Corte final: leads, visitas y ventas del mes."}
+};
+const ETAPA = {1:"Etapa 1 · Arranque",2:"Etapa 2 · Ya cayó el aguinaldo",3:"Etapa 3 · Estrénala en Navidad",4:"Etapa 4 · Remate de fin de año"};
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const dow = d => new Date(2026,11,d).getDay();
+
+let hoyReal = (()=>{const n=new Date(); if(n.getFullYear()===2026 && n.getMonth()===11 && n.getDate()>=6 && n.getDate()<=30) return n.getDate(); return null;})();
+let cur = hoyReal || (new Date() < new Date(2026,11,6) ? 6 : 30);
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+let COPY = [];
+function item(k, texto, copia){
+  const i = COPY.push(copia ?? texto) - 1;
+  return `<div class="item"><div class="t">${k?`<span class="k">${esc(k)}</span>`:""}${esc(texto)}</div><button class="cp" data-i="${i}">Copiar</button></div>`;
+}
+function render(){
+  COPY = [];
+  const x = D[cur];
+  const b = document.getElementById("banner");
+  if(!hoyReal){ b.textContent = new Date() < new Date(2026,11,6) ? "El plan arranca el domingo 6 de diciembre. Así se ve el primer día:" : "El plan terminó el 30 de diciembre."; b.classList.remove("hide"); }
+  else b.classList.add("hide");
+  document.getElementById("dlbl").innerHTML = `${DIAS[dow(cur)]} ${cur} de diciembre${cur===hoyReal?" · <span style='color:var(--acc)'>HOY</span>":""}<small>${ETAPA[x.e]}</small>`;
+  document.getElementById("prev").disabled = cur===6;
+  document.getElementById("next").disabled = cur===30;
+  const tags = [`<span class="tag hot">${x.f}</span>`];
+  if(x.d) tags.push(`<span class="tag hot">Difusión hoy</span>`);
+  if(x.t) tags.push(`<span class="tag hot">TikTok extra</span>`);
+  if(x.f==="REEL") tags.push(`<span class="tag">El reel también va a TikTok</span>`);
+  let h = `<div class="card"><div class="stage">${ETAPA[x.e]}</div><h2>${esc(x.tema)}</h2><div class="moto">${esc(x.moto)}${P[x.moto]?" · "+esc(precio(x.moto,cur)):""}</div><div class="tags">${tags.join("")}</div>${x.ojo?`<div class="ojo"><b>Ojo:</b> ${esc(x.ojo)}</div>`:""}</div>`;
+  // Gerente
+  const pagTxt = x.pag + "\n\n" + FIRMA;
+  h += `<div class="card"><div class="who">GERENTE</div><h3>Página (${x.f.toLowerCase()})</h3>${item(x.pagNota||"Texto sugerido", x.pag, pagTxt)}`;
+  h += `<h3 style="margin-top:12px">Historias</h3>` + x.his.map((s,i)=>item("Historia "+(i+1), s)).join("") + `</div>`;
+  // Asesores
+  const tiempos = ["Mañana (8–9 am)","Mediodía (1–2 pm)","Noche (7–9 pm)"];
+  h += `<div class="card"><div class="who">ASESORES</div><h3>Estados de WhatsApp</h3>` + x.est.map((s,i)=>item(x.est.length===1?"Único estado del día":tiempos[i], s)).join("");
+  h += `<h3 style="margin-top:12px">Marketplace y grupos (5 publicaciones)</h3>`;
+  if(x.mp.length){
+    const uniq = [...new Set(x.mp)];
+    h += uniq.map(mod=>{const t=mkt(mod,cur); return t?item(mod + (x.mp.filter(y=>y===mod).length>1?" ×"+x.mp.filter(y=>y===mod).length:""), t):""}).join("");
+    if(x.mp.length<5) h += `<div class="legend">Completa las 5 con otras motos de la pestaña Precios.</div>`;
+  } else h += `<div class="legend">${esc(x.mpNota||"")}</div>`;
+  if(x.d) h += `<h3 style="margin-top:12px">Difusión</h3>` + item("Mensaje para tu lista", `${x.tema} 🏍️\n${P[x.moto]? x.moto+": "+precio(x.moto,cur) : x.pag}\n\n${FIRMA}`);
+  h += `</div>`;
+  document.getElementById("day").innerHTML = h;
+}
+function grid(){
+  const g = document.getElementById("grid");
+  let h = ["D","L","M","M","J","V","S"].map(s=>`<div class="hd">${s}</div>`).join("");
+  for(let i=0;i<dow(6);i++) h += `<div class="off"></div>`;
+  for(let d=6; d<=30; d++){
+    const x = D[d];
+    const marks = (x.d?"D":"") + (x.t?" T":"");
+    h += `<button class="s${x.e}${d===hoyReal?" today":""}${d===cur?" sel":""}" data-d="${d}">${d}<small>${({"CARRUSEL":"CARR.","EN VIVO":"VIVO"})[x.f]||x.f}${marks?"<br>"+marks:""}</small></button>`;
+  }
+  g.innerHTML = h;
+}
+function precios(){
+  let h = "";
+  for(const grp of ["Héroe","Gancho","Remate"]){
+    h += `<table><tr><th>${grp==="Héroe"?"Héroes":grp==="Gancho"?"Precio gancho":"Remate"}</th><th class="r">Contado</th><th class="r">12 MSI</th><th class="r">Semanal*</th></tr>`;
+    for(const [k,p] of Object.entries(P)) if(p[3]===grp) h += `<tr><td>${k} <span style="color:var(--mute)">(${p[4]})</span></td><td class="r">${m(p[0])}</td><td class="r">${m(p[1])}</td><td class="r">${p[2]?m(p[2]):"–"}</td></tr>`;
+    h += `</table><div style="height:10px"></div>`;
+  }
+  document.getElementById("ptable").innerHTML = h + `<div class="legend">Entre paréntesis: piezas en piso al 2 de diciembre.</div>`;
+}
+async function copiar(txt, btn){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  btn.textContent="Copiado ✓"; btn.classList.add("done");
+  setTimeout(()=>{btn.textContent="Copiar"; btn.classList.remove("done");},1500);
+}
+document.addEventListener("click", e=>{
+  const c = e.target.closest(".cp"); if(c) return copiar(COPY[+c.dataset.i], c);
+  const t = e.target.closest("nav.tabs button");
+  if(t){ document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b===t)); ["hoy","cal","rut","pre"].forEach(v=>document.getElementById("v-"+v).classList.toggle("hide",v!==t.dataset.v)); window.scrollTo(0,0); return; }
+  const g = e.target.closest(".grid button");
+  if(g){ cur=+g.dataset.d; render(); grid(); document.querySelector('nav.tabs button[data-v="hoy"]').click(); }
+});
+document.getElementById("prev").onclick=()=>{ if(cur>6){cur--;render();grid();} };
+document.getElementById("next").onclick=()=>{ if(cur<30){cur++;render();grid();} };
+render(); grid(); precios();
+</script>
+</body>
+</html>
