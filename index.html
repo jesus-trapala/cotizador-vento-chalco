@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.4", VERSION_FECHA = "5 dic 2026";
+const VERSION = "6.5", VERSION_FECHA = "7 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -3665,7 +3665,80 @@ function htmlGerHerramientas(mesSel){
       ${V.error ? `<div class="sv-muted">${esc(V.error)}</div>` : revisar.length
         ? `<table class="sv-table"><tr><th>Cliente</th><th>Factura</th><th>Folio</th></tr>${revisar.map(v=>`<tr><td>${esc(v.cliente)}<div class="sv-muted">${fechaCorta(v.fecha)} · ${esc(tc(v.vendedor))}</div></td><td>${esc(v.factura)}</td><td>${esc(v.folio)}</td></tr>`).join("")}</table>
           <div class="sv-muted" style="margin-top:8px">Cuentan como cierre el mismo día: la cotización se hizo el mismo día de la venta.</div>`
-        : `<div class="sv-muted">Ninguna venta del mes se cotizó el mismo día.</div>`}</div>`;
+        : `<div class="sv-muted">Ninguna venta del mes se cotizó el mismo día.</div>`}</div>
+    <div class="sv-card"><div class="sv-sec">Excel para CRM Pilot</div>
+      <div class="sv-muted" style="margin-bottom:8px">Archivo con el formato de carga masiva de leads de Pilot. Un renglón por cliente, con su última cotización.</div>
+      <label for="pilotFiltro" class="sv-muted">¿Qué clientes?</label>
+      <select id="pilotFiltro" style="width:100%;min-height:44px;margin:4px 0 10px">
+        <option value="dia"${PILOT.filtro==="dia"?" selected":""}>Los que llegaron un día</option>
+        <option value="abiertos"${PILOT.filtro==="abiertos"?" selected":""}>Sin vender ni perder</option>
+        <option value="mes"${PILOT.filtro==="mes"?" selected":""}>Cotizados este mes</option>
+        <option value="todos"${PILOT.filtro==="todos"?" selected":""}>Todos</option>
+      </select>
+      <div id="pilotDiaCaja" style="display:${PILOT.filtro==="dia"?"block":"none"}"><label for="pilotDia" class="sv-muted">Día</label>
+        <input type="date" id="pilotDia" value="${PILOT.dia}" max="${pilotHoy()}" style="width:100%;min-height:44px;margin:4px 0 10px"></div>
+      <div id="pilotCuenta" class="sv-muted" style="margin-bottom:8px">${pilotCuentaTxt()}</div>
+      <button type="button" id="pilotDescargar" class="sv-act" style="background:var(--sv-azul);width:100%">Descargar Excel</button></div>`;
+}
+/* ═══════════ v6.4: Excel de carga masiva para CRM Pilot ═══════════ */
+const PILOT_NOTA = "(*) El Nombre es un dato obligatorio. (**) Es obligatorio brindar un dato de contacto para el Lead, se debe completar el Teléfono, Celular o Email.";
+const PILOT_ENC = ["Nombre (*)","Apellido","Telefono (**)","Celular (**)","Email (**)","Cuit / RUT / ID Persona","Pais","Provincia","Localidad",
+  "Horario de Contacto Preferido","Marca Vehículo","Modelo Vehículo","Código Lista de Precios Vehículo","Notas","Nombre del Proveedor del Dato",
+  "Email del Proveedor del Dato","Teléfono del Proveedor del Dato","Nombre del Servicio Proveedor del Dato","URL del Servicio Proveedor del Dato",
+  "Producto de interes","Apellido materno","Consentimiento de notificaciones","Consentimiento de publicidad"];
+const pilotHoy = () => { const d=new Date(); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); };
+const PILOT = {filtro:"dia", dia:pilotHoy()};
+/** Día de alta del cliente (FECHA: la primera vez que llegó por el cotizador), como YYYY-MM-DD. */
+const pilotDiaDe = c => { const d=new Date(c.fecha); return isNaN(d) ? "" : d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); };
+function pilotCuentaTxt(){
+  const n = pilotLista(PILOT.filtro, PILOT.dia).length;
+  return n + " cliente" + (n===1?"":"s") + (PILOT.filtro==="dia" ? (n===1?" llegó":" llegaron") + " el " + PILOT.dia.split("-").reverse().join("/") : "");
+}
+/** Clientes del cotizador para Pilot: sin pruebas, con nombre y celular de 10 dígitos, uno por celular (el de cotización más reciente).
+ *  "dia": los que llegaron ese día por primera vez (así un cliente que recotiza otro día no se carga dos veces). */
+function pilotLista(filtro, dia){
+  const fechaCot = c => diaN(c.base||c.fecha) ?? -1;
+  const porTel = {};
+  CLIENTES.forEach(c=>{
+    const tel = soloDig(String(c.tel||"")).slice(-10);
+    if(c.prueba || tel.length<10 || !String(c.nombre||"").trim()) return;
+    if(filtro==="abiertos" && ["VENDIDO","PERDIDO"].includes(c.estatus)) return;
+    if(filtro==="dia" && pilotDiaDe(c)!==dia) return;
+    if(filtro==="mes"){ const f=c.base||c.fecha; if(!f || isNaN(new Date(f)) || mesN(f)!==mesN(new Date())) return; }
+    if(!porTel[tel] || fechaCot(c) > fechaCot(porTel[tel])) porTel[tel] = c;
+  });
+  return Object.values(porTel).sort((a,b)=>fechaCot(b)-fechaCot(a));
+}
+/** "DE LA CRUZ LOPEZ" → ["De La Cruz", "Lopez"]: las partículas se pegan al apellido que sigue. */
+function pilotApellidos(s){
+  const p = String(s||"").trim().split(/\s+/).filter(Boolean), part = ["DE","DEL","LA","LAS","LOS","Y","SAN","SANTA","MC","VAN","VON"];
+  let i = 0; while(i < p.length-1 && part.includes(p[i].toUpperCase())) i++;
+  return [tc(p.slice(0, i+1).join(" ")), tc(p.slice(i+1).join(" "))];
+}
+async function descargarPilot(){
+  const L = pilotLista(PILOT.filtro, PILOT.dia);
+  if(!L.length){ toast(PILOT.filtro==="dia" ? "Ese día no llegó ningún cliente." : "No hay clientes para ese filtro."); return; }
+  const b = $("pilotDescargar"); if(b){ b.disabled = true; b.textContent = "Preparando…"; }
+  try{
+    await cargarXLSX();
+    const filas = L.map(c=>{
+      const [pat, mat] = pilotApellidos(c.apellidos), f = c.base||c.fecha;
+      const modelo = c.modelo || (MODELOS.find(x=>x.c===c.codigo)||{}).m || c.codigo || "";
+      const pago = [c.forma_pago, c.plazo_msi ? c.plazo_msi+" MSI" : "", c.plazo_semanas ? c.plazo_semanas+" semanas" : ""].filter(Boolean).join(" ");
+      const notas = ["Folio "+c.folio, f && !isNaN(new Date(f)) ? "Cotizó "+fecha(new Date(f)) : "", pago,
+        Number(c.total) ? "Total "+money(c.total) : "", "Asesor "+tc(c.vendedor||""), "Estatus "+(c.estatus||"")].filter(Boolean).join(" · ");
+      return [tc(c.nombre), pat, "", soloDig(String(c.tel)).slice(-10), "", "", "México", "", "", "", "VENTO", modelo, "", notas,
+        "Cotizador Vento Chalco", "", "", "Cotizador Vento Chalco", "", modelo, mat, 0, 0];
+    });
+    const ws = XLSX.utils.aoa_to_sheet([[PILOT_NOTA], PILOT_ENC, ...filas]);
+    ws["!cols"] = PILOT_ENC.map((h,i)=>({wch: i===13 ? 60 : Math.max(12, h.length+2)}));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Hoja1");
+    const d = new Date();
+    const sufijo = PILOT.filtro==="dia" ? "dia_"+PILOT.dia : PILOT.filtro+"_"+d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+    XLSX.writeFile(wb, `Pilot_leads_Chalco_${sufijo}.xlsx`);
+    toast(L.length+" clientes en el Excel.");
+  }catch(err){ toast(err && err.message || String(err)); }
+  finally{ if(b){ b.disabled = false; b.textContent = "Descargar Excel"; } }
 }
 function buscarCotizacion(q){
   const t = q.trim().toUpperCase(), dig = soloDig(q);
@@ -3681,6 +3754,7 @@ function instalarEventosGer(){
     const h = e.target.closest(".sv-bloque>h2");
     if(h){ const s=h.parentElement, id=s.dataset.bloque, c=gerCerrados(); s.classList.toggle("cerrado"); c[id]=s.classList.contains("cerrado"); try{ localStorage.setItem("vch_ger_cerrados", JSON.stringify(c)); }catch(x){} return; }
     const cop = e.target.closest("[data-copiar]"); if(cop) copiarTexto(cop.dataset.copiar);
+    if(e.target.closest("#pilotDescargar")){ descargarPilot(); return; }
     if(e.target.closest("#reiVer")){ if(!REI.filas.length && !confirm("No subiste el reporte de aprobados: nadie entrará a «Aprobados sin enganche». ¿Ver el conteo así?")) return; accionReinicio(false); return; }
     if(e.target.closest("#reiOk")){ if(confirm("¿Aplicar el reinicio? Se respaldan SEGUIMIENTO y CONTACTOS antes.")) accionReinicio(true); return; }
     const st = e.target.closest("#segTodos"); if(st){ if(confirm(st.dataset.valor==="TODOS" ? "¿Activar el seguimiento nuevo para Kevin y Osvaldo?" : "¿Regresar el seguimiento nuevo a solo gerente?")) accionSegTodos(st.dataset.valor); return; }
@@ -3705,7 +3779,12 @@ function instalarEventosGer(){
     if(e.target.id==="ivcArchivo" && e.target.files[0]){ leerArchivoVC(e.target.files[0]); return; }
     if(e.target.id==="reiArchivos" && e.target.files.length){ leerArchivosRei([...e.target.files]); return; }
     if(e.target.id==="ivcTipo"){ IVC.tipo = e.target.value; IVC.res = null; pintarGerencia(); return; }
-    if(e.target.id==="campHoja"){ CAMP_IMP.hoja = e.target.value; CAMP_IMP.res = null; pintarGerencia(); } });
+    if(e.target.id==="campHoja"){ CAMP_IMP.hoja = e.target.value; CAMP_IMP.res = null; pintarGerencia(); return; }
+    if(e.target.id==="pilotFiltro" || e.target.id==="pilotDia"){
+      if(e.target.id==="pilotFiltro") PILOT.filtro = e.target.value; else if(e.target.value) PILOT.dia = e.target.value;
+      $("pilotDiaCaja").style.display = PILOT.filtro==="dia" ? "block" : "none";
+      $("pilotCuenta").textContent = pilotCuentaTxt();
+    } });
   v.addEventListener("input", e=>{ if(e.target.id==="gerBusca") $("gerBuscaRes").innerHTML = buscarCotizacion(e.target.value); });
 }
 
