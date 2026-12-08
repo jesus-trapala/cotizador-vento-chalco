@@ -831,7 +831,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.5", VERSION_FECHA = "7 dic 2026";
+const VERSION = "6.6", VERSION_FECHA = "8 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -850,7 +850,7 @@ const CATEGORIAS = ["MOTONETAS","CIUDAD","REBELDES","URBAN SPORT","TRABAJO","DOB
 /* Categoría oficial de cada modelo, definida por Jesús. No se adivina. */
 const CAT_MODELO = {"ALPINA300/GR-2026":"ADVENTURE","RUDAF4170/SL-2026":"MOTONETAS","RUDAF4170/SL-2027":"MOTONETAS","RYDER190/YE-2026":"CIUDAD","RYDER190/YE-2027":"CIUDAD","SPIRIT170/WT-2026":"MOTONETAS","SPIRIT170/WT-2027":"MOTONETAS","STREETROD170/RE-2026":"MOTONETAS","XPLOR190/BK-2026":"DOBLE PROPOSITO","REX350/RE-2026":"CUATRIMOTOS","REX350/RE-2027":"CUATRIMOTOS","REX550/SA-2026":"CUATRIMOTOS","REX550/SA-2027":"CUATRIMOTOS","CROSSMAX170/RE-2026":"DOBLE PROPOSITO","CROSSMAX170/RE-2027":"DOBLE PROPOSITO","CROSSMAX220/GR-2026":"DOBLE PROPOSITO","CROSSMAX220/BK-2026":"DOBLE PROPOSITO","CROSSMAX220L/BK-2026":"DOBLE PROPOSITO","CROSSMAX220L/BK-2027":"DOBLE PROPOSITO","CROSSMAX250/RE-2026":"DOBLE PROPOSITO","CROSSMAX250L/RE-2027":"DOBLE PROPOSITO","CROSSMAX300RALLYTRX/BK-2026":"DOBLE PROPOSITO","CROSSMAX330RALLYTRX/BK-2026":"DOBLE PROPOSITO","CROSSMAX330RALLYTRX/BK-2027":"DOBLE PROPOSITO","DAKAR300/GR-2026":"ADVENTURE","DAKAR330/GR-2026":"ADVENTURE","DAKAR330/GR-2027":"ADVENTURE","NITROX250T3/GE-2026":"URBAN SPORT","NITROX300T3/RE-2026":"URBAN SPORT","NITROX330/BK-2026":"URBAN SPORT","NITROX330/BK-2027":"URBAN SPORT","OVNI170/BK-2026":"CIUDAD","OVNI170/BK-2027":"CIUDAD","OVNITRACK170/BK-2026":"DOBLE PROPOSITO","OVNITRACK170/BK-2027":"DOBLE PROPOSITO","REPTILE200XT/RE-2026":"CUATRIMOTOS","REPTILE200XT/RE-2027":"CUATRIMOTOS","TERRADS170/SL-2026":"MOTONETAS","TERRADS170/SL-2027":"MOTONETAS","ATOM2.0170/GR-2026":"MOTONETAS","ATOM2.0170/GR-2027":"MOTONETAS","AXUS170/RE-2026":"MOTONETAS","AXUS170/RE-2027":"MOTONETAS","BLAST125/BK-2026":"CIUDAD","CYCLONE210/SL-2026":"URBAN SPORT","CYCLONE210/SL-2027":"URBAN SPORT","INTREPIDSX125/BK-2026":"CIUDAD","INTREPIDSX125/BK-2027":"CIUDAD","ONYX250/BK-2026":"URBAN SPORT","ONYX250/BK-2027":"URBAN SPORT","RAMBLER125/BK-2026":"DOBLE PROPOSITO","RAMBLER125/BK-2027":"DOBLE PROPOSITO","RAPID125RT/GR-2026":"MOTONETAS","SPECTRA125/GR-2026":"CIUDAD","SPECTRA125/GR-2027":"CIUDAD","XPRESS170/GR-2026":"CIUDAD","XPRESS170/GR-2027":"CIUDAD","COLT300/BK-2026":"REBELDES","CORSEL300/WT-2026":"MOTOCARRO","CORSEL300/WT-2027":"MOTOCARRO","ROCKETMAN300/GR-2026":"REBELDES","ROCKETMAN300PL/GR-2026":"REBELDES","THUNDER300CUS/BK-2026":"REBELDES","YUMA250/OR-2026":"CUATRIMOTOS","YUMA250/OR-2027":"CUATRIMOTOS","WORKMAN190/WT-2026":"TRABAJO","WORKMAN250/WT-2026":"TRABAJO","WORKMAN250/WT-2027":"TRABAJO","COUGAR250/BK-2026":"REBELDES","COUGAR250/BK-2027":"REBELDES","FALKON250Z3/WT-2026":"URBAN SPORT","FALKON250Z3/WT-2027":"URBAN SPORT","GLADIATOR200.2.0/GR-2026":"CUATRIMOTOS","GLADIATOR200.2.0/GR-2027":"CUATRIMOTOS","GTSPRO300/GR-2026":"ADVENTURE","HYPER310/BK-2026":"URBAN SPORT","HYPER310/BK-2027":"URBAN SPORT","LITHIUM190/BK-2026":"CIUDAD","LITHIUM190/BK-2027":"CIUDAD","M1.200/WT-2026":"MOTONETAS","M1.200/WT-2027":"MOTONETAS","PHANTOM170S/BK-2026":"MOTONETAS","PHANTOM170S/BK-2027":"MOTONETAS","SCREAMER300/GR-2026":"REBELDES","SCREAMER300/GR-2027":"REBELDES","SCREAMER.SPORTIVO300/BL-2026":"URBAN SPORT","SCREAMER.SPORTIVO300/BL-2027":"URBAN SPORT","STORM2.0300/BK-2026":"URBAN SPORT","STORM2.0300/BK-2027":"URBAN SPORT","THRILLER250/BK-2026":"REBELDES","THRILLER250/BK-2027":"REBELDES","TORNADO300/BK-2026":"URBAN SPORT"};
 const TIEMPOS    = ["INMEDIATA","DIA SIGUIENTE","15 A 25 DIAS HABILES"];
-const TIEMPO_FIN = "ESTANDAR";   // se pone solo en Maxikash y Vento Credit
+const TIEMPO_FIN = "ESTANDAR";   // se pone solo en financieras (Vento Credit, Maxikash, Moto Veloz)
 const ENTREGA    = "AGENCIA";   // única forma de entrega en Vento Chalco
 const PLAZOS_MSI = [3,6,9,12];
 
@@ -862,8 +862,11 @@ const PAGOS = [
   {n:"DEPOSITO",            tipo:"contado"},
   {n:"MESES SIN INTERESES", tipo:"msi"},
   {n:"VENTO CREDIT",        tipo:"financiamiento"},
-  {n:"MAXIKASH",            tipo:"financiamiento"}
+  {n:"MAXIKASH",            tipo:"financiamiento"},
+  {n:"MOTO VELOZ",          tipo:"financiamiento"}   // v6.6: en NetSuite sigue como "VENTO VELOZ"; al cliente se le dice Moto Veloz
 ];
+/* Financieras que no llevan póliza de robo en los mensajes (v6.6: Moto Veloz igual que Maxikash). */
+const SIN_POLIZA = ["MAXIKASH","MOTO VELOZ"];
 const FORMAS_CONTADO = ["TARJETA DEBITO","TRANSFERENCIA","DEPOSITO"];
 
 /* El cliente llega a esta cotización con el crédito ya aprobado.
@@ -2828,7 +2831,7 @@ function claveMsg(c){
   const n = c.ruta_paso==="WA2" ? 2 : 1;
   // v6.2: quien cotizó hace menos de 15 días conserva los mensajes de Showroom aunque el cambio de mes lo pase a Pasadas
   const cotizoHace = hoyN() - (diaN(c.base||c.fecha) ?? -9999);
-  if(c.ruta_carril==="SHOWROOM" || (c.ruta_carril==="PASADAS" && cotizoHace < 15)) return n===1 ? "PASO_1" : (c.forma_pago==="MAXIKASH" ? "PASO_5_SIN_POLIZA" : "PASO_5");
+  if(c.ruta_carril==="SHOWROOM" || (c.ruta_carril==="PASADAS" && cotizoHace < 15)) return n===1 ? "PASO_1" : (SIN_POLIZA.includes(c.forma_pago) ? "PASO_5_SIN_POLIZA" : "PASO_5");
   if(c.ruta_carril==="APROBADOS") return "APROB_"+n;
   return n===1 ? "REACTIVACION" : "PASO_30";
 }
@@ -3806,7 +3809,7 @@ function varsDe(c){
     total:money(c.total), enganche:money(c.enganche), pago_semanal:money(c.pago_semanal),
     plazo_semanas:c.plazo_semanas||"", plazo_msi:c.plazo_msi||"", mensualidad:money(c.mensualidad),
     obsequios:listaY(obsequiosMsg(nombresObs)), valor_obsequios:money(valObs),
-    poliza: c.forma_pago==="VENTO CREDIT" ? (A.POLIZA_VENTOCREDIT||"") : c.forma_pago==="MAXIKASH" ? "" : (A.POLIZA_CONTADO||""),
+    poliza: c.forma_pago==="VENTO CREDIT" ? (A.POLIZA_VENTOCREDIT||"") : SIN_POLIZA.includes(c.forma_pago) ? "" : (A.POLIZA_CONTADO||""),
     requisitos:listaY(requisitosDe(c.forma_pago).map(minus)),
     tiempo_entrega:String(c.tiempo_entrega||"").toLowerCase(), vigencia:c.vigencia?fecha(new Date(c.vigencia)):"",
     modelo_interes:(c.modelo_interes?"La "+c.modelo_interes:"La moto")+" que viste", ubicacion:ubicacionAgencia(),
@@ -3843,7 +3846,7 @@ function claveSugerida(c){
   else switch(Number(c.paso)){
     case 1: k="PASO_1"; break;
     case 3: k=fichaCliente(c)?"PASO_3":"FOTOS_UNIDAD"; break;
-    case 5: k=c.forma_pago==="MAXIKASH"?"PASO_5_SIN_POLIZA":"PASO_5"; break;
+    case 5: k=SIN_POLIZA.includes(c.forma_pago)?"PASO_5_SIN_POLIZA":"PASO_5"; break;
     case 10: { const t=tipoPago(c.forma_pago);
       k = t==="financiamiento" ? (requisitosDe(c.forma_pago).length?"PASO_10_CREDITO":"LIBRE") : t==="msi" ? "PASO_10_MSI" : "PASO_10_CONTADO"; break; }
     case 15: k="PASO_15"; break;
@@ -3972,9 +3975,10 @@ function tablaGrupo(titulo, filas){
    ventas sin cotización son de piso y no entran aquí. Meta: 3 clientes
    por vendedor al día y 18 a la semana (descansan 1 día).               */
 const COT_META_DIA = 3, COT_META_SEM = 18;
-const COT_FORMAS = ["Contado","MSI","Vento Credit","Maxikash"];
+const COT_FORMAS = ["Contado","MSI","Vento Credit","Maxikash","Moto Veloz"];
 function grupoForma(f){
   const x=String(f||"").toUpperCase();
+  if(x.includes("VELOZ")) return "Moto Veloz";   // "MOTO VELOZ" o "VENTO VELOZ" (nombre en NetSuite)
   if(x.includes("VENTO")) return "Vento Credit";
   if(x.includes("MAXIKASH")) return "Maxikash";
   if(x.includes("MESES") || x.includes("MSI")) return "MSI";
