@@ -62,6 +62,7 @@ textarea{resize:vertical;min-height:54px}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fila3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .ayuda{font-size:11px;color:var(--gris);margin-top:3px}
+.no-agencia{margin-top:8px;padding:9px 11px;border-radius:8px;background:#fff4d6;color:#6b4700;font-size:13px;line-height:1.4}
 .caja-pago{border:1.5px solid var(--rojo);border-radius:9px;padding:13px;margin-top:4px;background:#fffafa}
 .caja-pago .tit{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--rojo);text-transform:uppercase;margin-bottom:10px}
 .resumen{background:#f9fafb;border-radius:7px;padding:10px 12px;margin-top:10px;font-size:12.5px}
@@ -138,6 +139,7 @@ button:active{transform:scale(.985)}button:disabled{opacity:.5;cursor:not-allowe
 #hoja .req-t{background:#fef3c7;color:#78350f;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:5px 11px;text-transform:uppercase}
 #hoja .req-c{padding:8px 11px;font-size:10.5px;color:#374151;line-height:1.6}
 #hoja .req-c b{color:#78350f}
+#hoja .poliza{border-color:#9ca3af}#hoja .poliza .req-t{background:#f3f4f6;color:#111}#hoja .poliza .req-c b{color:#111}
 #hoja .pie{margin-top:auto;padding-top:14px}
 #hoja .nota-pago{background:#fef3c7;border-left:4px solid #f59e0b;padding:7px 11px;font-size:10px;font-weight:700;color:#78350f;margin-bottom:10px}
 #hoja .asesor{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--linea);padding-top:9px;font-size:11px}
@@ -804,7 +806,7 @@ body{background:var(--bg);color:var(--text)}
           <div id="pNotaDesc"></div>
         </div>
         <div id="pFin"></div>
-        <div id="pReq"></div>
+        <div id="pPoliza"></div><div id="pReq"></div>
         <div class="bloque oculto" id="pObsBloque"><div class="et">Observaciones</div><div style="font-size:11.5px;color:#374151" id="pObs"></div></div>
         <div class="pie">
           <div class="nota-pago">EN AGENCIAS VENTO NO RECIBIMOS EFECTIVO. CONSULTA NUESTRAS FORMAS DE PAGO Y FINANCIAMIENTOS CON TU ASESOR.</div>
@@ -833,7 +835,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.8", VERSION_FECHA = "27 dic 2026";
+const VERSION = "6.9", VERSION_FECHA = "27 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -884,8 +886,24 @@ const OBSEQUIOS = [
   {n:"TAILBOX (CAJA PORTA CASCO)",                  v:200},
   {n:"KIT BASICO DE HERRAMIENTAS",                  v:200},
   {n:"GARANTIA 3 AÑOS O 33,000 KM",                 v:3000},
-  {n:"POLIZA DE REPOSICION POR ROBO CON VIOLENCIA", v:0, txt:"15% VALOR FACT."}
+  {n:"POLIZA DE REPOSICION POR ROBO CON VIOLENCIA", v:0, poliza:true}
 ];
+/* v6.9: la póliza NO es un obsequio con valor: si roban la moto, el cliente paga el 15% del valor factura.
+   Va en su propio recuadro, nunca con "SIN COSTO", y no aplica con SIN_POLIZA. */
+const PAGO_ROBO = "15% del valor factura";
+const llevaPoliza = forma => !SIN_POLIZA.includes(forma);
+/* El mensaje del día 5 solo menciona la póliza si la cotización la lleva. */
+const cotizoConPoliza = c => llevaPoliza(c.forma_pago) && /POLIZA/i.test(String(c.obsequios||""));
+function textoPoliza(forma){
+  if(!llevaPoliza(forma)) return "";
+  const A=(CFG && CFG.argumentos) || {}, vc=forma==="VENTO CREDIT";
+  const base=String((vc?A.POLIZA_VENTOCREDIT:A.POLIZA_CONTADO) || `póliza de reposición en caso de robo con violencia por ${vc?"1 año":"3 meses"}`).trim();
+  return /15\s*%/.test(base) ? base : `${base} (en caso de robo pagas el ${PAGO_ROBO})`;
+}
+function vigenciaPoliza(forma){
+  const x=textoPoliza(forma).match(/\d+\s*(?:años?|mes(?:es)?)/i);
+  return x ? x[0].toLowerCase() : forma==="VENTO CREDIT" ? "1 año" : "3 meses";
+}
 
 /* ═══════════ meses de los estados de cuenta ═══════════ */
 const MESES = ["enero","febrero","marzo","abril","mayo","junio",
@@ -951,7 +969,7 @@ function generarFolio(){
    cambia: el PDF, la imagen y el WhatsApp de la misma cotización llevan
    el mismo folio aunque se generen con minutos de diferencia.           */
 const firmaFolio = d => [d.nombre,d.apellidos,d.tel,d.m&&d.m.c,d.cant,d.total,d.pago.n,d.plazo,d.contado,
-  d.formaContado,d.eng,d.sem,d.nsem,d.vend&&d.vend.n,d.categoria,d.tiempo,d.obs.map(o=>o.n).join(","),d.nota].join("|");
+  d.formaContado,d.eng,d.sem,d.nsem,d.vend&&d.vend.n,d.categoria,d.tiempo,d.obs.map(o=>o.n).join(","),d.poliza?"POLIZA":"",d.nota].join("|");
 function folioVigente(d){ return FOLIO_FIJO && firmaFolio(d)===FIRMA_FIJA ? FOLIO_FIJO : ""; }
 /** Congela el folio en el momento en que la cotización sale (PDF, imagen o WhatsApp). */
 const FOLIOS_USADOS = new Set();
@@ -989,7 +1007,7 @@ function init(){
   $("fPlazo").value = 12;
   pintarVendedores(true);
   $("btnFicha").onclick = ()=>{ const m=unidadActual(); if(m) abrirFichaTecnica(codigoParecido(m), m.m); };
-  $("fObsequios").innerHTML = OBSEQUIOS.map((o,i)=>`<label><input type="checkbox" data-i="${i}"> ${o.n}</label>`).join("");
+  $("fObsequios").innerHTML = OBSEQUIOS.map((o,i)=>`<label><input type="checkbox" data-i="${i}"${o.poliza?' id="chkPoliza"':""}> ${o.n}${o.poliza?` <span id="avisoPoliza"></span>`:""}</label>`).join("");
   pintarModelos();
 
   document.querySelectorAll("input,select,textarea").forEach(el=>{
@@ -1035,7 +1053,10 @@ async function probarRegistro(){
   }
 }
 function pintarModelos(){
-  $("listaModelos").innerHTML = MODELOS.filter(disponible).map(m=>`<option value="${m.c}">${m.m}</option>`).join("");
+  /* Primero lo que hay en la agencia; lo demás se puede cotizar, marcado. */
+  const op = (m,x)=>`<option value="${m.c}">${m.m}${x}</option>`;
+  $("listaModelos").innerHTML = MODELOS.filter(disponible).map(m=>op(m,"")).join("")
+    + MODELOS.filter(m=>!disponible(m)).map(m=>op(m," · no está en agencia")).join("");
 }
 
 /* ═══════════ lista de precios en vivo ═══════════ */
@@ -1058,14 +1079,14 @@ function pintarEstado(){
   const m=minsDesde(ULTIMA), viejo = ORIGEN==="en vivo" && m>MIN_FRESCA;
   if(ORIGEN==="en vivo"){
     e.className = viejo?"err":"ok";
-    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · lista en vivo ${viejo?"⚠":"✓"}</b><span class="cuando">Precios leídos el ${fechaHora(ULTIMA)}`+
+    e.innerHTML = `<b>${MODELOS.length} modelos${enAgencia()?` (${MODELOS.filter(disponible).length} en agencia)`:""} · lista en vivo ${viejo?"⚠":"✓"}</b><span class="cuando">Precios leídos el ${fechaHora(ULTIMA)}`+
       (m<1?" (hace un momento)":m<60?` (hace ${Math.round(m)} min)`:"")+`</span>`;
   } else if(ORIGEN==="guardada"){
     e.className = "err";
-    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · última lectura guardada ${esDeHoy(ULTIMA)?"⚠":"✕"}</b><span class="cuando">Sin conexión · precios leídos el ${fechaHora(ULTIMA)}</span>`;
+    e.innerHTML = `<b>${MODELOS.length} modelos${enAgencia()?` (${MODELOS.filter(disponible).length} en agencia)`:""} · última lectura guardada ${esDeHoy(ULTIMA)?"⚠":"✕"}</b><span class="cuando">Sin conexión · precios leídos el ${fechaHora(ULTIMA)}</span>`;
   } else {
     e.className = CONFIG.URL_PRECIOS_CSV?"err":"ok";
-    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · lista incluida</b><span class="cuando">`+
+    e.innerHTML = `<b>${MODELOS.length} modelos${enAgencia()?` (${MODELOS.filter(disponible).length} en agencia)`:""} · lista incluida</b><span class="cuando">`+
       (CONFIG.URL_PRECIOS_CSV?"No se pudo leer el Sheet · no se puede cotizar":"Precios en el archivo · "+CONFIG.FECHA_LISTA_INCLUIDA)+`</span>`;
   }
   c.classList.toggle("ver",viejo);
@@ -1224,16 +1245,17 @@ function parseCSV(txt){
 }
 
 /* ═══════════ estado ═══════════ */
-function modeloEscrito(){
+function modeloActual(){
   const v=$("fModelo").value.trim().toUpperCase();
   return MODELOS.find(m=>m.c.toUpperCase()===v||m.m.toUpperCase()===v)||null;
 }
-function modeloActual(){ const m=modeloEscrito(); return m && disponible(m) ? m : null; }
 
-/* ── v6.8: solo se cotiza lo que hay en la agencia ──
+/* ── v6.9: avisa si la moto no está en la agencia, pero deja cotizarla ──
+   (se puede conseguir). En ese caso la entrega no puede ser INMEDIATA.
    CONFIGURACION › ARGUMENTOS › MODELOS_EN_AGENCIA: los códigos del inventario
    (ALPINA300/GR-2027, …) separados por coma. Se compara modelo y año, no color.
-   Si el renglón no existe o está vacío, se ofrece toda la lista de precios.   */
+   Si el renglón no existe o está vacío, no se avisa nada.
+   Los años de outlet solo se ofrecen cuando la unidad está en la agencia.     */
 let DISP_TXT = null, DISP = new Set();
 function enAgencia(){
   const t=String(((CFG&&CFG.argumentos)||{}).MODELOS_EN_AGENCIA||"").trim();
@@ -1263,18 +1285,29 @@ function unidadActual(){
   const n = /\b20\d\d\b/.test(m.m) ? m.m.replace(/\b20\d\d\b/,"OUTLET "+a) : m.m+" OUTLET "+a;
   return Object.assign({}, m, {m:n, con:v, outlet:a});
 }
+/** La unidad elegida no está en la agencia: habría que conseguirla. */
+const porConseguir = m => !!m && !m.outlet && !hayNormal(m);
+/** Entrega: lo que hay que conseguir nunca sale como INMEDIATA. Al volver a una
+ *  moto que sí está, se regresa a INMEDIATA si el cambio lo hizo la app.     */
+let TIEMPO_AUTO = false;
+function ajustarTiempo(m){
+  const t=$("fTiempo"), falta=porConseguir(m);
+  [...t.options].forEach(o=>{ if(o.value===TIEMPOS[0]) o.disabled=falta; });
+  if(falta && t.value===TIEMPOS[0]){ t.value=TIEMPOS[2]; TIEMPO_AUTO=true; }
+  else if(!falta && TIEMPO_AUTO){ if(t.value===TIEMPOS[2]) t.value=TIEMPOS[0]; TIEMPO_AUTO=false; }
+}
 /** Pone los años de outlet del modelo elegido. Al cambiar de modelo vuelve a precio normal.
  *  En outlet solo hay 3 y 6 meses sin intereses, igual que en los preciadores. */
 let OUTLET_DE = "";
 function pintarOutlet(){
-  const m=modeloActual(), s=$("fOutlet"), o=(m&&m.out)||{}, anios=m?outletsDe(m):[], normal=!m||hayNormal(m);
-  const llave = m ? m.c+JSON.stringify(o)+m.con+anios+normal : "";
+  const m=modeloActual(), s=$("fOutlet"), o=(m&&m.out)||{}, anios=m?outletsDe(m):[];
+  const llave = m ? m.c+JSON.stringify(o)+m.con+anios : "";
   if(llave!==OUTLET_DE){
     const antes = OUTLET_DE.split("{")[0]===(m?m.c:"") ? s.value : "";
     OUTLET_DE = llave;
     const actual = m ? (m.m.match(/\b20\d\d\b/)||["Precio normal"])[0] : "";
-    s.innerHTML = (normal ? `<option value="">${actual}${m?" · "+money(m.con):""}</option>` : "")+anios.map(a=>`<option value="${a}">Outlet ${a} · ${money(o[a])}</option>`).join("");
-    s.value = anios.includes(antes) ? antes : (normal ? "" : anios[0]);
+    s.innerHTML = `<option value="">${actual}${m?" · "+money(m.con):""}</option>`+anios.map(a=>`<option value="${a}">Outlet ${a} · ${money(o[a])}</option>`).join("");
+    s.value = anios.includes(antes) ? antes : "";
   }
   ver($("campoOutlet"), anios.length>0);
   const p=$("fPlazo"), max = s.value ? 6 : 12;
@@ -1307,7 +1340,8 @@ function datos(){
   const cant=Math.max(1,parseInt($("fCantidad").value)||1);
   const desc=0;
   const vend=VENDEDORES.find(v=>v.n===$("fVendedor").value)||null;
-  const obs=[...document.querySelectorAll("#fObsequios input:checked")].map(i=>OBSEQUIOS[+i.dataset.i]);
+  const marcados=[...document.querySelectorAll("#fObsequios input:checked")].map(i=>OBSEQUIOS[+i.dataset.i]);
+  const obs=marcados.filter(o=>!o.poliza), poliza=llevaPoliza(pago.n) && marcados.some(o=>o.poliza);
 
   const lista = m ? m.pub*cant : 0;
   const bruto = m ? m.con*cant : 0;
@@ -1326,7 +1360,7 @@ function datos(){
   const nsem=Math.max(0,parseInt($("fSemanas").value)||0);
   const totalPlan = eng + sem*nsem;
 
-  return {m,pago,cant,desc,vend,obs,lista,bruto,total,descProm,valorObs,
+  return {m,pago,cant,desc,vend,obs,poliza,lista,bruto,total,descProm,valorObs,
     plazo,contado,contadoCaptura,diferido,mensual,eng,sem,nsem,totalPlan,
     formaContado:$("fFormaContado").value,
     nombre:$("fNombre").value.trim().toUpperCase(), apellidos:$("fApellidos").value.trim().toUpperCase(),
@@ -1345,6 +1379,10 @@ function render(){
   if(esFin && $("fTiempo").value!==TIEMPO_FIN) $("fTiempo").value = TIEMPO_FIN;
   if(!esFin && $("fTiempo").value===TIEMPO_FIN) $("fTiempo").value = TIEMPOS[0];
   $("fTiempo").disabled = esFin;
+  const conPol=llevaPoliza(d.pago.n);
+  $("chkPoliza").disabled=!conPol; if(!conPol) $("chkPoliza").checked=false;
+  $("avisoPoliza").textContent = conPol ? `(si se la roban, paga el ${PAGO_ROBO})` : `(no aplica con ${d.pago.n})`;
+  if(!esFin) ajustarTiempo(d.m);
   d.tiempo = $("fTiempo").value;
   FOLIO = folioVigente(d) || generarFolio();
 
@@ -1355,7 +1393,7 @@ function render(){
 
   $("infoModelo").innerHTML = d.m
     ? `<b>${d.m.m}</b> · lista ${money(d.m.pub)} · contado <b>${money(d.m.con)}</b>`
-    : modeloEscrito() ? `⚠ <b>${modeloEscrito().m}</b> no está en la agencia. Elige un modelo de la lista.`
+      + (porConseguir(d.m) ? `<div class="no-agencia"><b>⚠ No está en la agencia.</b> Puedes cotizarla, pero confirma con tu gerente que se pueda conseguir antes de prometer la entrega.</div>` : "")
     : "Puedes buscar por código o por nombre.";
   { const c = d.m ? codigoParecido(d.m) : "", hay = d.m && fichaDe(c);
     ver($("btnFicha"), !!(d.m && (hay || fotoDe(c))));
@@ -1381,7 +1419,7 @@ function render(){
   }
   d.obs.forEach(o=>{
     h+=`<tr class="obs"><td class="ctr">1</td><td><span class="bdg">OBSEQUIO</span></td><td>${o.n}</td>
-        <td class="num tach">${o.txt||money(o.v)}</td><td class="num" style="color:#059669;font-weight:800">SIN COSTO</td></tr>`;
+        <td class="num tach">${money(o.v)}</td><td class="num" style="color:#059669;font-weight:800">SIN COSTO</td></tr>`;
   });
   if(d.m){
     h+=`<tr class="sum"><td colspan="4" style="text-align:right">Precio de lista de la unidad${d.cant>1?` × ${d.cant}`:""}</td><td class="num">${money(d.lista)}</td></tr>`;
@@ -1419,6 +1457,9 @@ function render(){
 
   /* requisitos */
   const req = requisitosDe(d.pago.n);
+  $("pPoliza").innerHTML = (d.m && d.poliza)
+    ? `<div class="req poliza"><div class="req-t">Póliza de reposición por robo con violencia</div>
+       <div class="req-c">Vigencia: ${vigenciaPoliza(d.pago.n)}.<br>En caso de robo con violencia, el cliente paga el <b>${PAGO_ROBO}</b> para la reposición de la unidad. Sujeta a los términos y condiciones de la póliza.</div></div>` : "";
   $("pReq").innerHTML = (d.m && req.length)
     ? `<div class="req"><div class="req-t">Para continuar con tu crédito, proporciona a tu asesor</div>
        <div class="req-c">${req.map(x=>"• "+x).join("<br>")}</div></div>` : "";
@@ -1607,7 +1648,7 @@ function carga(d){
     monto_diferido:d.pago.tipo==="msi"?d.diferido:"", mensualidad:d.pago.tipo==="msi"?d.mensual:"",
     enganche:d.pago.tipo==="financiamiento"?d.eng:"", pago_semanal:d.pago.tipo==="financiamiento"?d.sem:"",
     plazo_semanas:d.pago.tipo==="financiamiento"?d.nsem:"",
-    obsequios:d.obs.map(o=>o.n).join(" | "), tiempo_entrega:d.tiempo, entrega:d.entrega,
+    obsequios:[...d.obs,...(d.poliza?OBSEQUIOS.filter(o=>o.poliza):[])].map(o=>o.n).join(" | "), tiempo_entrega:d.tiempo, entrega:d.entrega,
     observaciones:d.nota, estatus:"COTIZADO", lista_origen:ORIGEN,
     lista_leida:ULTIMA?ULTIMA.toISOString():""
   };
@@ -2914,7 +2955,7 @@ function claveMsg(c){
   const n = c.ruta_paso==="WA2" ? 2 : 1;
   // v6.2: quien cotizó hace menos de 15 días conserva los mensajes de Showroom aunque el cambio de mes lo pase a Pasadas
   const cotizoHace = hoyN() - (diaN(c.base||c.fecha) ?? -9999);
-  if(c.ruta_carril==="SHOWROOM" || (c.ruta_carril==="PASADAS" && cotizoHace < 15)) return n===1 ? "PASO_1" : (SIN_POLIZA.includes(c.forma_pago) ? "PASO_5_SIN_POLIZA" : "PASO_5");
+  if(c.ruta_carril==="SHOWROOM" || (c.ruta_carril==="PASADAS" && cotizoHace < 15)) return n===1 ? "PASO_1" : (cotizoConPoliza(c) ? "PASO_5" : "PASO_5_SIN_POLIZA");
   if(c.ruta_carril==="APROBADOS") return "APROB_"+n;
   return n===1 ? "REACTIVACION" : "PASO_30";
 }
@@ -3892,11 +3933,11 @@ function varsDe(c){
     total:money(c.total), enganche:money(c.enganche), pago_semanal:money(c.pago_semanal),
     plazo_semanas:c.plazo_semanas||"", plazo_msi:c.plazo_msi||"", mensualidad:money(c.mensualidad),
     obsequios:listaY(obsequiosMsg(nombresObs)), valor_obsequios:money(valObs),
-    poliza: c.forma_pago==="VENTO CREDIT" ? (A.POLIZA_VENTOCREDIT||"") : SIN_POLIZA.includes(c.forma_pago) ? "" : (A.POLIZA_CONTADO||""),
+    poliza: textoPoliza(c.forma_pago),
     requisitos:listaY(requisitosDe(c.forma_pago).map(minus)),
     tiempo_entrega:String(c.tiempo_entrega||"").toLowerCase(), vigencia:c.vigencia?fecha(new Date(c.vigencia)):"",
     modelo_interes:(c.modelo_interes?"La "+c.modelo_interes:"La moto")+" que viste", ubicacion:ubicacionAgencia(),
-    ventaja_sin_comision:A.VENTAJA_SIN_COMISION||"", ventaja_entrega:A.VENTAJA_ENTREGA||"", ventaja_pago_mixto:A.VENTAJA_PAGO_MIXTO||""
+    ventaja_sin_comision:A.VENTAJA_SIN_COMISION||"", ventaja_entrega:/DIAS/i.test(c.tiempo_entrega||"") ? "la entrega es de "+String(c.tiempo_entrega).toLowerCase().replace("dias hab","días háb") : A.VENTAJA_ENTREGA||"", ventaja_pago_mixto:A.VENTAJA_PAGO_MIXTO||""
   };
   const t=tipoPago(c.forma_pago);
   v.resumen_pago = t==="financiamiento" ? `enganche de ${v.enganche} y pagos de ${v.pago_semanal} a la semana`
@@ -3929,7 +3970,7 @@ function claveSugerida(c){
   else switch(Number(c.paso)){
     case 1: k="PASO_1"; break;
     case 3: k=fichaCliente(c)?"PASO_3":"FOTOS_UNIDAD"; break;
-    case 5: k=SIN_POLIZA.includes(c.forma_pago)?"PASO_5_SIN_POLIZA":"PASO_5"; break;
+    case 5: k=cotizoConPoliza(c)?"PASO_5":"PASO_5_SIN_POLIZA"; break;
     case 10: { const t=tipoPago(c.forma_pago);
       k = t==="financiamiento" ? (requisitosDe(c.forma_pago).length?"PASO_10_CREDITO":"LIBRE") : t==="msi" ? "PASO_10_MSI" : "PASO_10_CONTADO"; break; }
     case 15: k="PASO_15"; break;
