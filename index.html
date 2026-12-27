@@ -592,9 +592,96 @@ body{background:var(--bg);color:var(--text)}
 .tile .candado{position:absolute;top:14px;right:14px;width:22px;height:22px}
 .oculto{display:none!important}
 .banda-ver{background:var(--accent);color:#fff;text-align:center;font-size:13.5px;padding:9px 16px;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+/* ══════════ Diseño 2027 ══════════ Todo cuelga de html.d27: sin esa clase no cambia nada. */
+#n27,#nav27,#cap27,#banda27{display:none}
+html.d27{--line27:#dfe3ea;--tinte:#e8effe;--azul-h:#1846b8;--ok27:#14794a}
+html.d27:not([data-theme="dark"]){--bg:#fff;--card:#fff;--text:#12151c;--muted:#5c6472;--border:#dfe3ea;--suave:#eef1f6;--ok:#14794a;--bad:#c9281f}
+html.d27[data-theme="dark"]{--line27:#2a2f3b;--tinte:#1b2a4d;--azul-h:#9dbcff}
+html.d27 body{background:var(--bg);color:var(--text)}
+.d27 #vCot>.vh,.d27 #vCot>.cot-barra,.d27 #vCot>.cinta,.d27 #vCot>.wrap,.d27 #vCot>.pie-app{display:none}
+.d27 #n27{display:block;font:400 15px/1.45 var(--f-texto);color:var(--text)}
+.d27 .vh{border-bottom:0}.d27 .vh-marca{color:var(--text)}.d27 .vh-portal{display:none}
+.d27 body.con-nav27{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.d27 body.con-nav27 #nav27{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line27);padding-bottom:env(safe-area-inset-bottom);justify-content:center}
+#nav27 button{flex:1;max-width:180px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;font:600 12px/1.2 var(--f-texto);color:var(--muted);background:none;border-radius:0}
+#nav27 svg,.d27 .lin27 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav27 .aqui{color:var(--accent)}
+.d27 .con-prueba27 #banda27{display:block;background:#12151c;color:#fff;font:600 13px/1.4 var(--f-texto);text-align:center;padding:8px 14px}
+.d27 .toast{bottom:104px}
+/* inicio */
+.d27 .hola{font-size:30px}
+.d27 .tiles{display:block;margin-top:6px}
+.nueva27{display:grid;grid-template-columns:1fr 150px;align-items:center;margin:4px 0 6px}.nueva27 b{font:600 25px/1.15 var(--f-titulo)}
+.nueva27 i,.f27{background:#fff center/contain no-repeat;display:block;border-radius:10px}.nueva27 i{height:150px}
+.d27 .gran27{display:block;width:100%;background:var(--accent);color:#fff;font:700 16px/1.2 var(--f-texto);min-height:54px;border-radius:14px;text-align:center}.d27 .gran27:hover{background:#1846b8}
+.d27 h3.t27{font:600 19px/1.2 var(--f-titulo);margin:26px 0 4px}
+.d27 .lin27{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;border-bottom:1px solid var(--line27);background:none;color:var(--text);text-align:left;border-radius:0;font:400 15px/1.4 var(--f-texto);padding:0}
+.lin27 span{flex:1;font-weight:600}.lin27 small{display:block;color:var(--muted);font-weight:400;font-size:13px}.lin27>b{font:600 22px/1 var(--f-titulo)}.lin27.bloq{opacity:.55}
+/* cotizar */
+#n27 *{box-sizing:border-box}
+#n27 button{font-family:inherit;font-weight:400;font-size:15px;line-height:1.4;gap:12px;color:inherit;background:none;border:0;justify-content:flex-start;text-align:left;padding:0;border-radius:0}
+#n27 :focus-visible,#nav27 :focus-visible,.lin27:focus-visible,.gran27:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#n27 .top27{display:flex;align-items:center;gap:8px;padding:12px 16px;max-width:1080px;margin:0 auto}#n27 .top27 b{font:600 18px/1.2 var(--f-titulo);flex:1}
+#n27 .atras27{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center}#n27 .atras27 svg,#n27 .lupa27 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#n27 .vig27{font-size:13px;color:var(--ok);font-weight:600;min-height:44px}#n27 .vig27.mal{color:var(--bad)}
+#n27 .cu27{padding:0 16px 24px;max-width:640px;margin:0 auto;min-height:calc(100vh - 150px)}
+#n27 h1{font:600 30px/1.1 var(--f-titulo);margin:4px 0 14px}
+#n27 .lupa27{display:flex;align-items:center;gap:10px;background:var(--suave);border-radius:14px;padding:0 14px;height:50px}#n27 .lupa27 input{flex:1;min-width:0;border:0;background:none;height:100%;font-size:16px;outline:0;padding:0}#n27 .lupa27:focus-within{outline:3px solid var(--accent)}
+#n27 .chips27{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 6px;padding:3px 16px 8px;scrollbar-width:none}
+#n27 .chip27{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line27);font-weight:600;font-size:14px;white-space:nowrap;text-align:center;justify-content:center}
+#n27 .chip27[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#n27 .moto27{display:grid;grid-template-columns:1fr 136px;width:100%;gap:12px;align-items:center;border-bottom:1px solid var(--line27);min-height:128px;padding:10px 0}
+#n27 .moto27 h2{font:600 21px/1.15 var(--f-titulo);color:inherit}#n27 .moto27 p{font-size:13px;color:var(--muted);margin:2px 0 0}#n27 .moto27 strong{display:block;font:600 24px/1 var(--f-titulo);margin-top:8px}
+#n27 .moto27 img{width:136px;height:128px;object-fit:contain;background:#fff;border-radius:10px}#n27 .moto27 .falta27{color:var(--warn);font-weight:600}
+#n27 .nada27{padding:40px 0;text-align:center;color:var(--muted)}
+#n27 .hero27{height:240px;margin:0 0 4px}
+#n27 .sub27{color:var(--muted);font-size:14px}
+#n27 .precio27{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 18px}#n27 .precio27 .g{font:600 46px/1 var(--f-titulo)}#n27 .precio27 .l{font-size:14px;color:var(--muted)}
+#n27 .ahorra27{background:var(--tinte);color:var(--azul-h);font-weight:700;border-radius:10px;padding:8px 12px;font-size:14px;text-align:center;line-height:1.25}
+#n27 .seg27{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--suave);border-radius:14px;padding:4px}#n27 .seg27 button{min-height:46px;border-radius:11px;text-align:center;justify-content:center;font-weight:600;font-size:14px}#n27 .seg27 [aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(18,21,28,.2)}
+#n27 .op27,#n27 .reg27{display:flex;align-items:center;width:100%;min-height:58px;border-bottom:1px solid var(--line27);gap:12px;font-size:15px}
+#n27 .op27 i{width:22px;height:22px;border-radius:50%;border:2px solid #9aa3b2;flex:none}#n27 .op27[aria-pressed=true] i{border:7px solid var(--accent)}#n27 .op27 span,#n27 .reg27 span{flex:1}#n27 .op27 b{font:600 21px/1 var(--f-titulo)}
+#n27 .reg27 i{width:24px;height:24px;border-radius:7px;border:2px solid #9aa3b2;flex:none;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--f-texto)}#n27 .reg27[aria-pressed=true] i{background:var(--accent);border-color:var(--accent)}#n27 .reg27[aria-pressed=true] i:after{content:"✓"}#n27 .reg27 small{color:var(--muted)}
+#n27 .f27c{display:block;margin-top:14px;font-weight:600;font-size:14px;color:var(--text)}#n27 .f27c input,#n27 .f27c select,#n27 .f27c textarea{display:block;width:100%;height:50px;margin-top:6px;border:1px solid #b9c0cc;border-radius:12px;background:var(--card);color:var(--text);padding:0 14px;font:400 16px/1.3 var(--f-texto)}#n27 .f27c textarea{height:84px;padding:12px 14px}
+#n27 .dos27{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#n27 .ay27{font-size:13px;color:var(--muted);margin-top:8px}#n27 .av27{background:#fff4d6;color:#6b4700;border-radius:12px;padding:11px 13px;font-size:14px;margin:0 0 14px}
+#n27 .err27{color:var(--bad);font-size:14px;font-weight:600;margin-top:14px}
+#n27 .can27{display:flex;align-items:center;gap:14px;margin-top:18px}#n27 .can27 span{flex:1;font-weight:600}#n27 .can27 button{width:46px;height:46px;border-radius:12px;background:var(--suave);font-size:22px;text-align:center;justify-content:center}#n27 .can27 b{font:600 22px/1 var(--f-titulo);min-width:24px;text-align:center}
+#pie27{position:sticky;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line27)}#pie27:empty{border:0}
+#n27 .barra27{padding:12px 16px max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+#n27 .barra27 div{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.25}#n27 .barra27 div b{display:block;font:600 22px/1.15 var(--f-titulo);color:var(--text)}
+#n27 .ir27{background:var(--accent);color:#fff;font-weight:700;font-size:15px;min-height:50px;padding:0 24px;border-radius:14px;text-align:center;justify-content:center}#n27 .ir27:hover{background:#1846b8}#n27 button:disabled{opacity:.55}#n27 .barra27 .chip27{min-height:50px;border-radius:14px}
+#n27 #av27{max-width:640px;margin:0 auto;padding:0 16px}#n27 #av27 .aviso{margin:10px 0 0}#n27 #btnCompartirYa{background:var(--accent);color:#fff;border-radius:12px;min-height:46px;padding:0 18px;margin-top:8px}
+#n27 .lien27{background:var(--suave);margin:0 -16px;padding:16px;overflow-x:auto}
+#n27 .mas27{display:flex;gap:10px;padding:14px 0;flex-wrap:wrap}
+@media(min-width:900px){#n27 .lista27{max-width:1080px}#n27 .filas27{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}#n27 .anc27{max-width:900px}#n27 .chips27{flex-wrap:wrap}}
+/* lo que recibe el cliente: siempre claro, aunque la app esté en modo oscuro */
+.coti27,.doc27{--ok:#14794a;--muted:#5c6472;--line:#dfe3ea;--azul:#2B6EF2;color:#12151c;background:#fff;font-family:var(--f-texto);font-variant-numeric:normal;text-align:left}
+.coti27 *,.doc27 *{box-sizing:border-box}
+.coti27{width:100%;max-width:420px;margin:0 auto;overflow:hidden;font-size:14px;line-height:1.45}
+.coti27 .cab{background:#111214;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:11.5px;line-height:1.4}.coti27 .cab img{height:30px}.coti27 .cab div{text-align:right;color:#cfd4dd}
+.coti27 .in{padding:16px}#n27 .coti27 h2,.coti27 h2{font:600 32px/1.08 var(--f-titulo);margin-top:2px;color:#12151c}
+.coti27 .f27{height:205px;margin:6px 0}.coti27 .pago{background:var(--azul);color:#fff;margin:8px -16px 0;padding:14px 16px 16px}.coti27 .pago strong{display:block;font:600 44px/1.1 var(--f-titulo)}
+.coti27 .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.coti27 .kv b,.coti27 .kv s{text-align:right}
+.coti27 .reg{padding:12px 0 2px}.coti27 ul{padding-left:18px;margin-top:4px}.coti27 .fin{font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:12px;border:0;padding:0;background:none}.coti27 .fin b{color:#12151c}
+.doc27{width:816px;min-height:1056px;display:flex;flex-direction:column;font-size:13.5px;line-height:1.4}
+.doc27 .hd{background:#111214;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 48px}.doc27 .hd img{height:42px}.doc27 .hd div{text-align:right;color:#cfd4dd}.doc27 .hd b{display:block;font:600 30px/1.1 var(--f-titulo);color:#fff}
+.doc27 .bd{padding:16px 48px 0;flex:1}.doc27 .dat{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.2fr;gap:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.doc27 small{display:block;color:var(--muted);font-size:12px}.doc27 .dat b{font-size:15px}.doc27 .dat .cl{font:600 21px/1.15 var(--f-titulo)}
+.doc27 .un{display:grid;grid-template-columns:270px 1fr;gap:34px;align-items:center;padding:8px 0}.doc27 .un.sin{grid-template-columns:1fr}.doc27 .un .f27{height:140px}
+#n27 .doc27 h2,.doc27 h2{font:600 38px/1.05 var(--f-titulo);color:#12151c}.doc27 .un p{color:var(--muted);margin:4px 0 12px}.doc27 .pre{display:flex;gap:30px}.doc27 .pre b{font:600 27px/1.15 var(--f-titulo);display:block}
+.doc27 table{width:100%;border-collapse:collapse;background:none}.doc27 th{font-weight:600;font-size:12px;color:var(--muted);text-align:left;border-bottom:2px solid #12151c;padding:6px 0;background:none}
+.doc27 td{padding:4.5px 0;border-bottom:1px solid var(--line);vertical-align:top}.doc27 td+td,.doc27 th+th{padding-left:14px}.doc27 .n{text-align:right;white-space:nowrap}.doc27 .su td{border:0;padding:2.5px 0}.doc27 .ok{color:var(--ok);font-weight:600}
+.doc27 .to td{border-top:2px solid #12151c;border-bottom:0;padding-top:6px;font:600 23px/1.2 var(--f-titulo)}
+.doc27 .pg{background:var(--azul);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 20px;padding:11px 20px;margin:8px 0 0;border-radius:6px}.doc27 .pg h4{grid-column:1/-1;font:600 17px/1.2 var(--f-titulo)}.doc27 .pg small{color:#fff}.doc27 .pg b{font:600 27px/1.15 var(--f-titulo);display:block}
+.doc27 .co{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:11px 0}.doc27 h4{font:600 16px/1.3 var(--f-titulo)}.doc27 .co ul{padding-left:17px}.doc27 .po{border:1px solid #9aa3b2;border-radius:6px;padding:8px 14px;margin-bottom:10px}.doc27 .co .po{margin:0}
+.doc27 .ft{padding:10px 48px 16px;border-top:1px solid var(--line)}.doc27 .as{display:flex;justify-content:space-between;align-items:flex-end}.doc27 .as b{font:600 20px/1.2 var(--f-titulo)}.doc27 .av{font-weight:600;font-size:12.5px;margin:7px 0 4px}.doc27 .lg{font-size:11px;color:var(--muted);line-height:1.45}
+.d27 #cap27{display:block;position:absolute;left:-9999px;top:0}#cap27 .coti27{width:420px}
 </style>
 </head>
 <body>
+<div id="banda27">Vista de prueba del diseño 2027. Solo tú la ves y no se guarda nada en tu hoja.</div>
+<nav id="nav27" aria-label="Secciones"></nav><div id="cap27" aria-hidden="true"></div>
 <div class="franja-vista oculto" id="franjaVista" role="status"><span id="fvTexto"></span><button type="button" id="fvSalir">Volver a mi vista</button></div>
 <div id="bandaVersion" class="banda-ver oculto"></div>
 
@@ -827,6 +914,7 @@ body{background:var(--bg);color:var(--text)}
 </div>
 <footer class="pie-app"><span class="ver-app"></span> · © 2026 Jesús Trapala · Todos los derechos reservados · Herramienta de uso interno para Agencia Vento Chalco. Prohibida su reproducción, distribución o uso en otras agencias sin autorización escrita del autor.</footer>
 
+<div id="n27"><div id="cu27"></div><div id="pie27"><div id="av27"></div><div id="ba27"></div></div></div>
 </div><!-- /vCot -->
 <script>
 /* © 2026 Jesús Trapala · Todos los derechos reservados. Uso interno Agencia Vento Chalco. */
@@ -835,7 +923,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.9", VERSION_FECHA = "27 dic 2026";
+const VERSION = "7.0", VERSION_FECHA = "27 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -938,7 +1026,7 @@ const soloDig = s => (s||"").replace(/\D/g,"");
 const telFmt = t => t && t.length===10 ? t.replace(/(\d{2})(\d{4})(\d{4})/,"$1 $2 $3") : t;
 const ver = (el,mostrar) => el.classList.toggle("oculto", !mostrar);
 function ops(sel, arr){ sel.innerHTML = arr.map(t=>`<option value="${t}">${t}</option>`).join(""); }
-function aviso(msg,tipo){ const a=$("aviso"); a.className="aviso ver "+tipo; a.innerHTML=msg; if(tipo==="ok") setTimeout(()=>a.classList.remove("ver"),11000); }
+function aviso(msg,tipo){ if(D27) msg=msg.replace("presiona <b>Recargar precios</b>","toca <b>Actualizar precios</b> en la primera pantalla"); const a=$("aviso"); a.className="aviso ver "+tipo; a.innerHTML=msg; if(tipo==="ok") setTimeout(()=>a.classList.remove("ver"),11000); }
 
 /* La fecha se toma en el momento, nunca al abrir la página: la pestaña se
    queda abierta días enteros y la cotización saldría con fecha de ayer.  */
@@ -1477,6 +1565,7 @@ function render(){
     ["Pago semanal",money(d.sem)],
     ["Plazo",(d.nsem||0)+" semanas",true]]);
   ajustarVista();
+  if(D27) pintar27();
 }
 function fila2(items){
   return items.filter(Boolean).map(([k,v,f])=>`<div class="${f?"fuerte":""}"><span>${k}</span><span>${v}</span></div>`).join("");
@@ -1541,7 +1630,8 @@ function valida(){
 /* ═══════════ imagen / PDF ═══════════ */
 /* La foto se toma con la hoja a tamaño real: se quita la escala de la vista
    previa un instante y se regresa al terminar.                            */
-async function lienzo(){
+async function lienzo(que){
+  if(D27) return lienzo27(que);
   /* El marco también vuelve a 820 px: con un ancho fraccionario las letras
      caen a medio píxel y la imagen sale apenas distinta.                   */
   const h=$("hoja"), m=$("hojaMarco"), antes=[h.style.transform, m.style.width];
@@ -1574,11 +1664,12 @@ async function descargarPDF(v){
   const d=v?valida():datos(); if(!d) return;
   fijarFolio(d);
   aviso("Generando PDF…","info");
-  const cv=await lienzo(); const {jsPDF}=window.jspdf;
+  const cv=await lienzo("doc"); const {jsPDF}=window.jspdf;
   const pdf=new jsPDF({orientation:"p",unit:"mm",format:"letter"});
   const w=pdf.internal.pageSize.getWidth(), h=pdf.internal.pageSize.getHeight();
   const r=Math.min(w/cv.width,h/cv.height), iw=cv.width*r, ih=cv.height*r;
   pdf.addImage(cv.toDataURL("image/jpeg",0.94),"JPEG",(w-iw)/2,(h-ih)/2,iw,ih);
+  if(await compartirPDF27(pdf, nombreArchivo(d)+".pdf")) return;
   pdf.save(nombreArchivo(d)+".pdf");
   aviso("PDF descargado.","ok");
 }
@@ -1656,7 +1747,7 @@ function carga(d){
 
 /** Registra la cotización en la hoja. El folio ya existe, esto no lo bloquea. */
 async function guardar(d){
-  if(!CONFIG.URL_GUARDADO) return {omitido:true};
+  if(!CONFIG.URL_GUARDADO || prueba27()) return {omitido:true};
   const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),15000);
   try{
     const r=await fetch(CONFIG.URL_GUARDADO,{method:"POST",signal:ctrl.signal,
@@ -1949,6 +2040,7 @@ function cerrarSesion(){
   pintarVendedores(); location.hash="#inicio"; ruta();
 }
 async function api(accion, datos){
+  if(bloquea27(accion)) throw new Error("Vista de prueba: aquí no se guarda nada.");
   const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(),40000);
   try{
     const r=await fetch(CONFIG.URL_GUARDADO,{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -2001,6 +2093,7 @@ const RUTAS = {inicio:"vInicio", cotizar:"vCot", seguimiento:"vSeg", gerencia:"v
 function vistaActual(){ return ["vLogin","vInicio","vCot","vSeg","vGer"].find(id=>!$(id).classList.contains("oculto")); }
 function ruta(){
   let h=(location.hash||"").slice(1); if(!RUTAS[h]) h="inicio";
+  revisar27();
   let v=RUTAS[h];
   if(!SES) v="vLogin";
   else if(RUTA_HERR[v] && permiso(RUTA_HERR[v])!=="SI"){ toast("No tienes permiso para usar esta herramienta.",true); v="vInicio"; }
@@ -2008,6 +2101,7 @@ function ruta(){
   document.body.classList.toggle("en-app", v!=="vCot");
   if(!$("sheet").classList.contains("oculto")) cerrarSheet();
   window.scrollTo(0,0);
+  pintarNav27(v);
   if(v==="vCot"){ render(); ajustarVista(); cargarConfig(); }   // teléfono del vendedor siempre al día
   if(v==="vInicio") pintarInicio();
   if(v==="vSeg") pintarSeg();
@@ -2076,6 +2170,7 @@ function pintarInicio(){
   $("iniFecha").textContent=new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
   const n=misClientes().filter(esPendiente).length;
   const lista=HERRAMIENTAS.map(x=>Object.assign({},x,{p:permiso(x.k)})).filter(x=>x.p!=="OCULTO");
+  if(D27){ $("tiles").innerHTML=inicio27(lista, ger, n); return; }
   $("tiles").innerHTML=lista.map((x,ix)=>{
     const bloq=x.p!=="SI", ancho=lista.length%2===1 && ix===lista.length-1;
     const tit = x.k==="VENTAS" && ger ? "Ventas" : x.t;
@@ -3362,6 +3457,7 @@ function recotizar(c){
     if($("fPago") && [...$("fPago").options].some(o=>o.value===c.forma_pago)) pon("fPago", c.forma_pago);
     if(yo().rol==="GERENTE" && !esVista() && $("fVendedor") && [...$("fVendedor").options].some(o=>o.value===c.vendedor)) pon("fVendedor", c.vendedor);
     if(typeof render==="function") render();
+    if(D27){ if(modeloActual() && !$("fCategoria").value) $("fCategoria").value=cat27(modeloActual()); N27.sinCat=!!cod && !$("fCategoria").value; ir27($("fModelo").value && modeloActual() ? 1 : 0); }
     toast("Datos de "+pila(c.nombre)+" cargados. Revisa precio y forma de pago.");
   }, 150);
 }
@@ -4270,6 +4366,223 @@ async function accionGerencia(accion, datos, boton){
   }catch(e){ toast(e.message,true); if(boton) boton.disabled=false; }
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   DISEÑO 2027 · se activa solo el 1 de enero de 2027
+   · Es otra cara del mismo cotizador: escribe en los campos de siempre (fModelo,
+     fPago…) y usa sus mismas funciones (datos, valida, enviarWhatsApp, guardar).
+   · Para regresar al diseño anterior sin publicar: CONFIGURACION › ARGUMENTOS ›
+     DISENO_2027 = NO.
+   · Antes de esa fecha solo lo ve el gerente, con ?prueba=2027 en la dirección, y
+     en esa vista no se guarda nada en la hoja.
+   ══════════════════════════════════════════════════════════════════ */
+const FECHA27 = new Date(2027,0,1);
+const FOTOS27 = new Set("ALPINA300 ASTRO150 ATOM200 ATOM20170 AXUS170 AXUS200 BLAST125 COLT300 CORSEL300 COUGAR250 CROSSMAX170 CROSSMAX220 CROSSMAX220L CROSSMAX250L CROSSMAX300RALLYTRX CROSSMAX330RALLYTRX CYCLONE210 DAKAR250S DAKAR330 FALKON250Z3 GLADIATOR20020 GTSPRO300 HIPSTER170 HIPSTER200 HYPER310 INTREPIDSX125 LITHIUM220 M1200 M2200 NEVADA300 NITROX250T3 NITROX300T3 NITROX330 ONYX250 OVNI170 OVNI200 OVNITRACK170 OVNITRACK200 PHANTOM170S PHANTOM200S RAMBLER125 RAPID125RT REPTILE200XT REX350 REX550 ROCKETMAN300PL RUDAF4170 RUDAF4200 RYDER220 SCREAMER300 SCREAMERSPORTIVO300 SPECTRA125 SPIRIT170 SPIRIT200 STORM20300 STREETROD170 STREETROD200 TERRADS170 TERRADS200 THRILLER250 THUNDER300S TORNADO300 WORKMAN190 WORKMAN250 XPLOR190 XPLOR220 XPRESS170 YUMA250".split(" "));
+let D27 = false;
+const N27 = {paso:0, cat:"Todas", q:"", zoom:false, err:"", cont:"TARJETA DEBITO", fin:"VENTO CREDIT", sinCat:false};
+const prueba27 = () => Date.now()<FECHA27.getTime() && !!SES && SES.rol==="GERENTE" && new URLSearchParams(location.search).get("prueba")==="2027";
+function toca27(){
+  if(String(((CFG&&CFG.argumentos)||{}).DISENO_2027||"").trim().toUpperCase()==="NO") return false;
+  return Date.now()>=FECHA27.getTime() || prueba27();
+}
+/** Enciende o apaga el diseño. Se revisa al cambiar de pantalla, nunca a media cotización. */
+function revisar27(){
+  const on=toca27(); document.body.classList.toggle("con-prueba27", on && prueba27());
+  if(on===D27) return;
+  D27=on; document.documentElement.classList.toggle("d27",on);
+  if(on) $("av27").appendChild($("aviso")); else document.querySelector("#btnLimpiar").closest(".panel").appendChild($("aviso"));
+}
+const LEE27 = ["login","clientes","historial","tablero","ventas"];
+const bloquea27 = accion => prueba27() && D27 && !LEE27.includes(accion);
+
+const MAY27 = /^(LED|TRX|GTS|RT|SX|XT|SR|II|III|ZX|DS|CUS|[A-Z]\d|\d.*)$/;
+const nom27 = m => String(m.m).replace(/(\d)CC\b/g,"$1").replace(/\s+/g," ").trim().split(" ").map(w=>MAY27.test(w)||w.length===1?w:w.charAt(0)+w.slice(1).toLowerCase()).join(" ");
+const catTxt27 = t => ({"DOBLE PROPOSITO":"Doble propósito","URBAN SPORT":"Urban sport"})[t] || (t?t.charAt(0)+t.slice(1).toLowerCase():"");
+const cat27 = m => m.cat || CAT_MODELO[m.c] || CAT_MODELO[m.c.replace(/\s+(20\d\d)$/,"-$1")] || CAT_MODELO[codigoParecido(m)] || CAT_BASE27[baseCodigo(codigoParecido(m))] || "";
+/* El mismo modelo de otro año presta su categoría (ALPINA300 2026 → 2027). */
+const CAT_BASE27 = Object.fromEntries(Object.entries(CAT_MODELO).map(([k,v])=>[baseCodigo(k),v]));
+const foto27 = m => { const c=codigoParecido(m); let b=baseCodigo(c); if(!c.includes("/")) b=b.replace(/20\d\d$/,""); return FOTOS27.has(b) ? "fotos27/"+b+".jpg" : ""; };
+const d27 = n => "$"+Math.round(n).toLocaleString("es-MX");
+const frase27 = t => { t=String(t||""); return t==="MSI"?t:t.charAt(0)+t.slice(1).toLowerCase(); };
+const PAGO27 = {"TARJETA DEBITO":"Tarjeta de débito","TARJETA CREDITO":"Tarjeta de crédito","TRANSFERENCIA":"Transferencia","DEPOSITO":"Depósito","VENTO CREDIT":"Vento Credit","MAXIKASH":"Maxikash","MOTO VELOZ":"Moto Veloz"};
+const OBS27 = {"PORTACELULAR":"Portacelular","TAILBOX (CAJA PORTA CASCO)":"Tailbox (caja porta casco)","KIT BASICO DE HERRAMIENTAS":"Kit básico de herramientas","GARANTIA 3 AÑOS O 33,000 KM":"Garantía de 3 años o 33,000 km"};
+const obs27 = o => OBS27[o.n] || frase27(o.n);
+const ENT27 = {"INMEDIATA":"Inmediata","DIA SIGUIENTE":"Día siguiente","15 A 25 DIAS HABILES":"15 a 25 días hábiles","ESTANDAR":"Estándar"};
+const pr27 = v => `aria-pressed="${!!v}"`;
+const FLE27 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const atras27 = (t,n) => `<div class="top27"><button type="button" class="atras27" data-p27="${n}" aria-label="Regresar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>${t}</b></div>`;
+function pagoTxt27(d){
+  if(!d.m) return ["",""];
+  if(d.pago.tipo==="msi") return [money(d.mensual), `${d.plazo} pagos mensuales sin intereses`+(d.contado>0?`, más ${d27(d.contado)} de contado`:"")];
+  if(d.pago.tipo==="financiamiento") return [d.sem?d27(d.sem):"Por capturar", (d.nsem?`por semana, ${d.nsem} semanas`:"pago semanal")+", con "+PAGO27[d.pago.n]];
+  return [d27(d.total), "de contado, "+(PAGO27[d.pago.n]||d.pago.n).toLowerCase()];
+}
+function filas27(){
+  const q=N27.q.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const l=MODELOS.filter(m=>(N27.cat==="Todas"||cat27(m)===N27.cat) && q.every(x=>(m.m+" "+m.c+" "+cat27(m)).toUpperCase().includes(x)));
+  const fila=m=>{ const f=foto27(m), o=outletsDe(m), an=(m.m.match(/\b20\d\d\b/)||[""])[0], msi=hayNormal(m)||!o.length;
+    return `<button type="button" class="moto27" data-m27="${esc(m.c)}|${esc(m.m)}"><span><h2>${esc(nom27(m))}</h2><p>${esc(catTxt27(cat27(m)))}</p><strong>${d27(m.con)}</strong><p>${msi?`o 12 pagos de ${d27(m.con/12)}`:""}${o.length?`${msi?"<br>":""}Outlet ${o.join(", ")} desde ${d27(Math.min(...o.map(a=>m.out[a])))}`:""}</p>${disponible(m)?"":'<p class="falta27">No está en la agencia</p>'}</span>${f?`<img src="${f}" alt="" loading="lazy">`:"<i></i>"}</button>`; };
+  const si=l.filter(disponible), no=l.filter(m=>!disponible(m));
+  if(!l.length) return `<p class="nada27">No hay motos con esa búsqueda. Prueba con otra palabra o categoría.</p>`;
+  return (si.length?`<div class="filas27">${si.map(fila).join("")}</div>`:"")+(no.length?`<h3 class="t27">No están en la agencia</h3><p class="ay27" style="margin-top:0">Se pueden cotizar. Confirma con tu gerente que se consigan.</p><div class="filas27">${no.map(fila).join("")}</div>`:"");
+}
+const barra27 = (d,t,n) => { const p=pagoTxt27(d); return `<div class="barra27"><div><b>${p[0]}</b>${p[1]}</div><button type="button" class="ir27" data-p27="${n}">${t}</button></div>`; };
+const op27 = (attr,on,t,b) => `<button type="button" class="op27" ${attr} ${pr27(on)}><i></i><span>${t}</span>${b?`<b>${b}</b>`:""}</button>`;
+const campo27 = (id,t,x) => `<label class="f27c">${t}<input data-k27="${id}" value="${esc($(id).value)}" autocomplete="off" ${x||""}></label>`;
+const lista27 = (id,t) => `<label class="f27c">${t}<select data-k27="${id}">${[...$(id).options].map(o=>`<option value="${esc(o.value)}"${o.selected?" selected":""}${o.disabled?" disabled":""}>${esc(id==="fTiempo"?ENT27[o.value]||o.text:id==="fVendedor"&&o.value?tc(o.text):id==="fCategoria"&&o.value?catTxt27(o.value):o.value?frase27(o.text):o.text)}</option>`).join("")}</select></label>`;
+const PASOS27 = [
+()=>{ const bien=ORIGEN==="en vivo"&&minsDesde(ULTIMA)<=MIN_FRESCA, cs=CATEGORIAS.filter(c=>MODELOS.some(m=>cat27(m)===c));
+  return [`<div class="top27"><b>Cotizar</b><button type="button" class="vig27${bien||CARGANDO?"":" mal"}" data-prec27>${CARGANDO?"Leyendo precios…":bien?"Precios al día":"Actualizar precios"}</button></div><div class="cu27 lista27"><h1>¿Qué moto le interesa?</h1><label class="lupa27"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q27" type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" value="${esc(N27.q)}"></label>
+<div class="chips27">${["Todas",...cs].map(x=>`<button type="button" class="chip27" data-cat27="${x}" ${pr27(N27.cat===x)}>${x==="Todas"?x:catTxt27(x)}</button>`).join("")}</div><div id="filas27">${filas27()}</div></div>`,""]; },
+d=>{ if(!d.m) return PASOS27[N27.paso=0](d);
+  const m=d.m, f=foto27(modeloActual()), t=d.pago.tipo, o=$("fOutlet"); let p;
+  if(t==="msi") p=PLAZOS_MSI.filter(n=>!m.outlet||n<=6).map(n=>op27(`data-v27="fPlazo|${n}"`,d.plazo===n,n+" meses",money(d.diferido/n))).join("")
+    +campo27("fContado","Pago de contado (opcional)",'inputmode="decimal" placeholder="$0"')+(d.contado>0?lista27("fFormaContado","El pago de contado se cubre con"):`<p class="ay27">Para pago mixto: escribe cuánto da de contado y el resto se va a meses.</p>`);
+  else p=PAGOS.filter(x=>x.tipo===t).map(x=>op27(`data-v27="fPago|${x.n}"`,d.pago.n===x.n,PAGO27[x.n]||x.n)).join("");
+  if(t==="financiamiento") p+=campo27("fEnganche","Enganche",'inputmode="decimal" placeholder="$0"')+`<div class="dos27">${campo27("fSemanal","Pago semanal",'inputmode="decimal" placeholder="$0"')}${campo27("fSemanas","Semanas",'inputmode="numeric" placeholder="52"')}</div><p class="ay27">Captura los datos como te los autorizó la financiera.</p>`;
+  const fi=fichaDe(codigoParecido(m));
+  return [atras27("Precio y pago",0)+`<div class="cu27"><h1 style="font-size:34px;margin-bottom:4px">${esc(nom27(m))}</h1><p class="sub27">${esc(catTxt27(d.categoria))}</p>${f?`<div class="f27 hero27" role="img" aria-label="${esc(nom27(m))}" style="background-image:url('${f}')"></div>`:""}
+${porConseguir(m)?`<p class="av27"><b>No está en la agencia.</b> Puedes cotizarla, pero confirma con tu gerente que se pueda conseguir antes de prometer la entrega.</p>`:""}
+<div class="precio27"><div><p class="l">Lista <s>${d27(m.pub)}</s></p><p class="g">${d27(m.con)}</p></div>${m.pub>m.con?`<p class="ahorra27">Ahorra<br>${d27(m.pub-m.con)}</p>`:""}</div>
+${o.options.length>1?`<h3 class="t27" style="margin-top:0">Año de la unidad</h3>${[...o.options].map(x=>{const [a,b]=x.text.split(" · ");return op27(`data-v27="fOutlet|${x.value}"`,o.value===x.value,esc(a),b)}).join("")}<h3 class="t27" style="margin-bottom:12px">Forma de pago</h3>`:""}
+<div class="seg27">${[["contado","Contado"],["msi","Meses"],["financiamiento","Semanal"]].map(([k,x])=>`<button type="button" data-tipo27="${k}" ${pr27(t===k)}>${x}</button>`).join("")}</div>${p}
+<div class="can27"><span>Cantidad</span><button type="button" data-can27="-1" aria-label="Quitar una">−</button><b>${d.cant}</b><button type="button" data-can27="1" aria-label="Agregar una">+</button></div>
+${N27.sinCat?lista27("fCategoria","Categoría de la moto"):""}
+${fi||fotoDe(codigoParecido(m))?`<button type="button" class="lin27" data-ficha27 style="margin-top:14px"><span>${fi?"Ficha técnica":"Ver foto"}</span>${FLE27}</button>`:""}</div>`, barra27(d,"Continuar",2)]; },
+d=>{ const pol=llevaPoliza(d.pago.n);
+  return [atras27("Cliente",1)+`<div class="cu27"><h1>¿Para quién es?</h1><div class="dos27">${campo27("fNombre","Nombre")}${campo27("fApellidos","Apellidos")}</div>${campo27("fTel","WhatsApp",'type="tel" inputmode="numeric" maxlength="16" placeholder="10 dígitos"')}
+${lista27("fContacto","¿Cómo llegó?")}${$("fVendedor").disabled?"":lista27("fVendedor","Asesor")}
+<h3 class="t27">Obsequios</h3>${OBSEQUIOS.map((o,i)=>o.poliza?"":`<button type="button" class="reg27" data-reg27="${i}" ${pr27(d.obs.includes(o))}><i></i><span>${obs27(o)}</span><small>${d27(o.v)}</small></button>`).join("")}
+<h3 class="t27">Póliza por robo</h3>${pol?`<button type="button" class="reg27" data-reg27="${OBSEQUIOS.findIndex(o=>o.poliza)}" ${pr27(d.poliza)}><i></i><span>Reposición por robo con violencia, ${vigenciaPoliza(d.pago.n)}</span></button><p class="ay27">Si se la roban, el cliente paga el ${PAGO_ROBO}.</p>`:`<p class="ay27">No aplica con ${PAGO27[d.pago.n]}.</p>`}
+${d.pago.tipo==="financiamiento"?"":lista27("fTiempo","Tiempo de entrega")}<label class="f27c">Observaciones (opcional)<textarea data-k27="fObs" placeholder="Notas para el cliente">${esc($("fObs").value)}</textarea></label>
+${N27.err?`<p class="err27" role="alert">${esc(N27.err)}</p>`:""}</div>`, barra27(d,"Ver cotización",3)]; },
+d=>[atras27("Así la recibe el cliente",2)+`<div class="cu27"><div class="lien27">${coti27(d)}</div><div class="mas27"><button type="button" class="chip27" data-img27>Descargar imagen</button><button type="button" class="chip27" data-nueva27>Nueva cotización</button></div></div>`,
+  `<div class="barra27"><button type="button" class="ir27" style="flex:1" data-enviar27>Enviar por WhatsApp</button><button type="button" class="chip27" data-p27="4">Ver PDF</button></div>`],
+d=>[atras27("Documento formal",3)+`<div class="cu27 anc27"><div class="lien27" id="docw27">${doc27(d)}</div></div>`,
+  `<div class="barra27"><button type="button" class="ir27" style="flex:1" data-pdf27>${puedePDF27()?"Compartir PDF":"Descargar PDF"}</button><button type="button" class="chip27" data-zoom27>${N27.zoom?"Ver completo":"Acercar"}</button></div>`]
+];
+const LOGO27 = () => document.querySelector("#hoja .banda img").src;
+const fCorta27 = x => `${x.getDate()} ${MESES_LARGO[x.getMonth()].slice(0,3)} ${x.getFullYear()}`;
+const tu27 = d => d.cant>1 ? ` × ${d.cant}` : "";
+/** Imagen que se manda por WhatsApp. */
+function coti27(d){
+  if(!d.m) return ""; const m=d.m, p=pagoTxt27(d), t=d.pago.tipo, f=foto27(modeloActual()), kv=(a,b,x)=>`<div class="kv"><span>${a}</span><b${x?' style="color:var(--ok)"':""}>${b}</b></div>`;
+  return `<div class="coti27"><div class="cab"><img src="${LOGO27()}" alt="Vento"><div>Agencia Chalco<br>${fechaLetra(hoy())}</div></div><div class="in"><p>${d.nombre?esc(pila(d.nombre))+", tu":"Tu"} próxima moto:</p><h2>${esc(nom27(m))}${tu27(d)}</h2>${f?`<div class="f27" style="background-image:url('${f}')"></div>`:""}
+<div class="pago"><p>${t==="contado"?"Tu precio de contado":t==="msi"?`${d.plazo} meses sin intereses de`:"Tu pago semanal"}</p><strong>${p[0]}</strong></div>
+<div class="kv"><span>Precio de lista</span><s>${d27(d.lista)}</s></div>${kv("Tu precio",d27(d.total))}${d.descProm>0?kv("Ahorras",d27(d.descProm),1):""}
+${t==="financiamiento"?kv("Enganche",d27(d.eng))+kv("Plazo",d.nsem+" semanas")+kv("Financiera",PAGO27[d.pago.n]):t==="msi"?(d.contado>0?kv("Pago de contado",money(d.contado))+kv("A meses",money(d.diferido)):""):kv("Forma de pago",PAGO27[d.pago.n])}
+${kv("Entrega",ENT27[d.tiempo]||d.tiempo)}
+${d.obs.length?`<div class="reg"><b>Te llevas de regalo</b><ul>${d.obs.map(o=>`<li>${obs27(o)}</li>`).join("")}</ul></div>`:""}${d.poliza?`<div class="reg"><b>Póliza de reposición por robo con violencia</b><p>Vigencia de ${vigenciaPoliza(d.pago.n)}. En caso de robo pagas el ${PAGO_ROBO}. Sujeta a los términos y condiciones de la póliza.</p></div>`:""}
+<p class="fin"><b>Válida hasta el ${fechaLetra(vigencia())}.</b> Sujeta a existencias. En agencias Vento no recibimos efectivo. Enseñanza Técnica 5, Chalco Centro.<br>${d.vend?`Tu asesor: ${esc(tc(d.vend.n))}, ${telFmt(d.vend.t)}.<br>`:""}Folio ${esc(FOLIO)}. Documento informativo, no es comprobante de pago.</p></div></div>`;
+}
+/** Documento formal, tamaño carta. */
+function doc27(d){
+  if(!d.m) return ""; const m=d.m, t=d.pago.tipo, fin=t==="financiamiento", f=foto27(modeloActual()), req=requisitosDe(d.pago.n);
+  const pago=t==="msi"?`${d.plazo} meses sin intereses`+(d.contado>0?`, pago mixto con ${(PAGO27[d.formaContado]||d.formaContado).toLowerCase()}`:""):PAGO27[d.pago.n]||d.pago.n;
+  const pg=t==="msi"?(d.contado>0?[["Pago de contado",money(d.contado),PAGO27[d.formaContado]||d.formaContado],["Monto diferido",money(d.diferido)],["Mensualidad",money(d.mensual),d.plazo+" pagos fijos"]]:[["Monto diferido",money(d.diferido)],["Mensualidad",money(d.mensual),d.plazo+" pagos fijos"],["Intereses","$0.00"]]):fin?[["Enganche",money(d.eng)],["Pago semanal",money(d.sem)],["Plazo",(d.nsem||0)+" semanas"]]:null;
+  const po=d.poliza?`<div class="po"><h4>Póliza de reposición por robo con violencia</h4>Vigencia: ${vigenciaPoliza(d.pago.n)}. En caso de robo con violencia, el cliente paga el <b>${PAGO_ROBO}</b> para la reposición de la unidad. Sujeta a los términos y condiciones de la póliza.</div>`:"";
+  return `<div class="doc27"><div class="hd"><img src="${LOGO27()}" alt="Vento"><div><b>Cotización</b>Folio ${esc(FOLIO)}</div></div><div class="bd">
+<div class="dat"><div><small>Cliente</small><p class="cl">${esc(tc(d.cliente))||"Nombre del cliente"}</p>${telFmt(d.tel)}</div><div><small>Fecha</small><b>${fCorta27(hoy())}</b></div><div><small>Válida hasta</small><b>${fCorta27(vigencia())}</b></div><div><small>Cómo nos conoció</small><b>${esc(frase27(d.contacto))}</b></div></div>
+<div class="un${f?"":" sin"}">${f?`<div class="f27" style="background-image:url('${f}')"></div>`:""}<div><h2>${esc(nom27(m))}</h2><p>${esc(catTxt27(d.categoria))}${m.c.includes("/")&&!m.outlet?" · "+esc(m.c):""}</p><div class="pre"><div><small>Precio de lista</small><b style="color:var(--muted);text-decoration:line-through">${d27(m.pub)}</b></div><div><small>Tu precio</small><b>${d27(m.con)}</b></div>${m.pub>m.con?`<div><small>Ahorras</small><b style="color:var(--ok)">${d27(m.pub-m.con)}</b></div>`:""}</div></div></div>
+<table><thead><tr><th style="width:40px">Cant.</th><th>Descripción</th><th class="n">Precio de lista</th><th class="n">Tu precio</th></tr></thead><tbody>
+<tr><td>${d.cant}</td><td><b>${esc(nom27(m))}</b></td><td class="n">${money(d.lista)}</td><td class="n"><b>${money(d.bruto)}</b></td></tr>
+${d.obs.map(o=>`<tr><td>1</td><td>${obs27(o)} (obsequio)</td><td class="n">${money(o.v)}</td><td class="n ok">Sin costo</td></tr>`).join("")}
+${d.descProm>0?`<tr class="su"><td colspan="3" class="n">Descuento por promoción</td><td class="n ok">− ${money(d.descProm)}</td></tr>`:""}${d.valorObs?`<tr class="su"><td colspan="3" class="n">Valor de tus obsequios</td><td class="n ok">${money(d.valorObs)}</td></tr>`:""}
+<tr class="to"><td colspan="3">${fin?"Precio de promoción para tu financiamiento":"Total a pagar"}</td><td class="n">${money(d.total)}</td></tr></tbody></table>
+${pg?`<div class="pg"><h4>${fin?"Plan de financiamiento "+PAGO27[d.pago.n]:d.plazo+" meses sin intereses"+(d.contado>0?", pago mixto":"")}</h4>${pg.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b>${x[2]?`<small>${x[2]}</small>`:""}</div>`).join("")}</div>`:""}
+<div class="co"><div><h4>Condiciones</h4>Forma de pago: ${pago}<br>Tiempo de entrega: ${(ENT27[d.tiempo]||d.tiempo).toLowerCase()}<br>Lugar de entrega: agencia</div>${req.length?`<div><h4>Para continuar con tu crédito, trae</h4><ul>${req.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:po}</div>${req.length?po:""}
+${d.nota?`<div style="padding-bottom:10px"><h4>Observaciones</h4>${esc(d.nota)}</div>`:""}</div>
+<div class="ft"><div class="as"><div><small>Tu asesor</small><b>${d.vend?esc(tc(d.vend.n)):"—"}</b></div><div style="text-align:right"><small>WhatsApp</small><b>${d.vend?telFmt(d.vend.t):"—"}</b></div></div><p class="av">En agencias Vento no recibimos efectivo. Consulta nuestras formas de pago y financiamientos con tu asesor.</p>
+<p class="lg">Agencia Vento Chalco. Enseñanza Técnica 5, Chalco Centro 56600, Chalco, Estado de México.<br>Este presupuesto tiene una vigencia de 3 días posteriores a la fecha de emisión. Sujeto a existencias. Consulta restricciones. Documento informativo, sujeto a cambios sin previo aviso. No es un comprobante de pago. VENTO POWERSPORTS, S.A.</p></div></div>`;
+}
+/** Redibuja el paso actual. Si se está escribiendo en un campo, solo actualiza la barra. */
+function pintar27(forzar){
+  if(!D27 || vistaActual()!=="vCot") return;
+  const a=document.activeElement, d=datos();
+  if(!forzar && a && $("cu27").contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){
+    if(a.id!=="q27"){ const x=$("ba27").querySelector(".barra27 div"), p=pagoTxt27(d); if(x) x.innerHTML=`<b>${p[0]}</b>${p[1]}`; } return; }
+  const llave = a && $("n27").contains(a) ? [...a.attributes].filter(x=>/^data-.*27$/.test(x.name)).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`)[0] : "";
+  const ch=$("cu27").querySelector(".chips27"), sx=ch?ch.scrollLeft:0;
+  const [h,b]=PASOS27[N27.paso](d);
+  if($("cu27").dataset.h!==String(h.length)+h){ $("cu27").innerHTML=h; $("cu27").dataset.h=""; }
+  $("ba27").innerHTML=b;
+  const c2=$("cu27").querySelector(".chips27"); if(c2) c2.scrollLeft=sx;
+  if(llave){ const e=$("n27").querySelector(llave); if(e) e.focus({preventScroll:true}); }
+  document.body.classList.toggle("con-nav27", N27.paso===0); medir27();
+}
+function medir27(){ const w=$("docw27"), x=w&&w.querySelector(".doc27"); if(x) x.style.zoom = N27.zoom ? 1 : Math.min(1,(w.clientWidth-32)/816); }
+window.addEventListener("resize",medir27);
+function faltan27(d){
+  const f=[]; if(!d.nombre) f.push("el nombre"); if(!d.apellidos) f.push("los apellidos"); if(d.tel.length!==10) f.push("un WhatsApp de 10 dígitos"); if(!d.vend) f.push("el asesor");
+  if(!d.categoria){ f.push("la categoría de la moto (en Precio y pago)"); N27.sinCat=true; }
+  if(d.pago.tipo==="financiamiento"){ if(!(d.eng>0)) f.push("el enganche"); if(!(d.sem>0)) f.push("el pago semanal"); if(!(d.nsem>0)) f.push("las semanas"); }
+  return f.length ? "Falta "+listaY(f)+"." : "";
+}
+function ir27(n){
+  if(n>=3){ N27.err=faltan27(datos()); if(N27.err) n=2; } else N27.err="";
+  N27.paso=n; N27.zoom=false; $("aviso").classList.remove("ver"); if(document.activeElement) document.activeElement.blur();
+  render(); pintar27(true); window.scrollTo(0,0);
+  if(N27.err){ const e=$("cu27").querySelector(".err27"); if(e) e.scrollIntoView({block:"center"}); }
+}
+function poner27(id,v){ $(id).value=v; if(id==="fPago"){ const t=tipoPago(v); if(t==="contado") N27.cont=v; if(t==="financiamiento") N27.fin=v; } render(); }
+function nueva27(){ limpiar(); Object.assign(N27,{q:"",cat:"Todas",sinCat:false}); ir27(0); }
+document.addEventListener("click",async e=>{
+  if(!D27) return;
+  const n=e.target.closest("#nav27 [data-nav27]"); if(n){ if(n.dataset.nav27==="cotizar") entrar27(); location.hash="#"+n.dataset.nav27; return; }
+  if(e.target.closest("[data-cotizar27]")){ entrar27(); location.hash="#cotizar"; return; }
+  const b=e.target.closest("#n27 button"); if(!b || b.id==="btnCompartirYa") return; const s=b.dataset;
+  if(s.p27) ir27(+s.p27);
+  else if(s.m27){ const [c]=s.m27.split("|"); $("fModelo").value=c; autoCategoria(); if(!$("fCategoria").value) $("fCategoria").value=cat27(modeloActual()); N27.sinCat=!$("fCategoria").value; ir27(1); }
+  else if(s.cat27){ N27.cat=s.cat27; pintar27(true); }
+  else if(s.v27){ const i=s.v27.indexOf("|"); poner27(s.v27.slice(0,i), s.v27.slice(i+1)); pintar27(true); }
+  else if(s.tipo27){ poner27("fPago", s.tipo27==="msi"?"MESES SIN INTERESES":s.tipo27==="contado"?N27.cont:N27.fin); pintar27(true); }
+  else if(s.can27){ $("fCantidad").value=Math.min(99,Math.max(1,(parseInt($("fCantidad").value)||1)+ +s.can27)); render(); pintar27(true); }
+  else if(s.reg27){ const x=document.querySelector(`#fObsequios input[data-i="${s.reg27}"]`); x.checked=!x.checked; render(); pintar27(true); }
+  else if("ficha27" in s) $("btnFicha").click();
+  else if("prec27" in s){ $("btnRecargar").click(); pintar27(true); }
+  else if("zoom27" in s){ N27.zoom=!N27.zoom; pintar27(true); }
+  else if("nueva27" in s) nueva27();
+  else { b.disabled=true; try{ if("enviar27" in s) await enviarWhatsApp(); else if("img27" in s) await descargarImagen(true); else if("pdf27" in s) await descargarPDF(true); } finally{ b.disabled=false; } }
+});
+document.addEventListener("input",e=>{
+  if(!D27) return;
+  if(e.target.id==="q27"){ N27.q=e.target.value; $("filas27").innerHTML=filas27(); return; }
+  const k=e.target.dataset.k27; if(!k) return;
+  let v=e.target.value; if(["fContado","fEnganche","fSemanal"].includes(k)) v=v.replace(/[^\d.]/g,""); if(k==="fSemanas") v=v.replace(/\D/g,"");
+  $(k).value=v; render();
+});
+document.addEventListener("change",e=>{ if(D27 && e.target.dataset && e.target.dataset.k27) setTimeout(()=>pintar27(false),0); });
+document.addEventListener("focusout",e=>{ if(D27 && e.target.dataset && e.target.dataset.k27==="fContado") setTimeout(()=>pintar27(false),180); });
+/** Al entrar a cotizar desde el menú: si la anterior ya se envió, empieza limpia. */
+function entrar27(){ if(ULTIMO_ENVIO){ limpiar(); N27.sinCat=false; } N27.paso=0; N27.q=""; N27.cat="Todas"; if(vistaActual()==="vCot") ir27(0); }
+function pintarNav27(v){
+  const T27=[["inicio","Inicio",'<path d="M4 11l8-7 8 7v9H4z"/>',"vInicio"],["cotizar","Cotizar",ICO.cot,"vCot","COTIZADOR"],["seguimiento","Seguimiento",ICO.seg,"vSeg","SEGUIMIENTO"],["gerencia","Gerencia",ICO.ger,"vGer","GERENCIA"]];
+  $("nav27").innerHTML = D27 ? T27.filter(x=>!x[4]||permiso(x[4])==="SI").map(x=>`<button type="button" data-nav27="${x[0]}"${x[3]===v?' class="aqui" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${x[2]}</svg>${x[1]}</button>`).join("") : "";
+  document.body.classList.toggle("con-nav27", D27 && !!SES && v!=="vLogin" && (v!=="vCot" || N27.paso===0));
+  if(v==="vCot") pintar27(true);
+}
+function inicio27(lista, ger, n){
+  const lin=x=>{ const bq=x.p!=="SI", cnt=x.cnt&&!bq; const t=x.k==="VENTAS"&&ger?"Ventas":x.t, de=x.k==="VENTAS"&&ger?"Dashboard de la agencia":x.cnt?(ger?"Clientes pendientes de todo el equipo":"Clientes pendientes de hoy"):x.d;
+    return `<button type="button" class="lin27${bq?" bloq":""}" data-h="${esc(x.k)}"${bq?' aria-disabled="true"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[bq?"candado":x.i]}</svg><span>${esc(x.cnt?"Dar seguimiento":t)}<small>${esc(bq?"Sin permiso":de)}</small></span>${cnt?`<b>${CLI_LEIDOS?n:"…"}</b>`:FLE27}</button>`; };
+  const seg=lista.filter(x=>x.cnt), otras=lista.filter(x=>!x.cnt && x.k!=="COTIZADOR");
+  const enPiso=MODELOS.filter(m=>enAgencia()&&hayNormal(m)&&foto27(m)), m=enPiso.length?enPiso[hoyN()%enPiso.length]:null;
+  return (permiso("COTIZADOR")==="SI"?`<div class="nueva27"><b>¿Qué moto le interesa?</b>${m?`<i style="background-image:url('${foto27(m)}')"></i>`:""}</div><button type="button" class="gran27" data-cotizar27>Nueva cotización</button>`:"")
+    +(seg.length?`<h3 class="t27">Hoy te toca</h3>${seg.map(lin).join("")}`:"")+`<h3 class="t27">Herramientas</h3>${otras.map(lin).join("")}`;
+}
+/** Foto de la cotización nueva (que="doc": documento formal). Se dibuja fuera de pantalla a tamaño real. */
+async function lienzo27(que){
+  const c=$("cap27"), d=datos(); c.innerHTML = que==="doc" ? doc27(d) : coti27(d);
+  try{ if(document.fonts) await Promise.race([document.fonts.ready, espera(1500)]);
+    return await html2canvas(c.firstElementChild,{scale:que==="doc"?2:3,backgroundColor:"#ffffff",useCORS:true,logging:false}); }
+  finally{ c.innerHTML=""; }
+}
+function puedePDF27(){ try{ return !!(navigator.canShare && navigator.canShare({files:[new File([""],"x.pdf",{type:"application/pdf"})]})); }catch(e){ return false; } }
+/** Comparte el PDF en el celular. Devuelve false si hay que descargarlo. */
+async function compartirPDF27(pdf, nombre){
+  if(!D27 || !puedePDF27()) return false;
+  try{ await navigator.share({files:[new File([pdf.output("blob")],nombre,{type:"application/pdf"})]}); aviso("PDF compartido.","ok"); return true; }
+  catch(e){ if(e && e.name==="AbortError"){ aviso("Envío cancelado.","info"); return true; } return false; }
+}
+
 /* ═══════════ app instalable: versión nueva ═══════════
    El HTML siempre se pide a la red primero (sw.js), así que al abrir la app
    ya llega la versión publicada. Si la app se quedó abierta en el celular,
@@ -4320,7 +4633,7 @@ async function arrancar(){
   INIT_HECHO = true;
 
   $("lgEntrar").onclick=entrar;
-  $("tiles").addEventListener("click",e=>{ const t=e.target.closest(".tile[data-h]"); if(t) abrirHerramienta(t.dataset.h); });
+  $("tiles").addEventListener("click",e=>{ const t=e.target.closest("[data-h]"); if(t) abrirHerramienta(t.dataset.h); });
   $("lgPin").addEventListener("keydown",e=>{ if(e.key==="Enter") entrar(); });
   $("lgUsuario").addEventListener("change",()=>$("lgPin").focus());
   $("btnCambiarVista").onclick=elegirVista;
