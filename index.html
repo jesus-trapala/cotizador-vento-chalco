@@ -715,6 +715,8 @@ body{background:var(--bg);color:var(--text)}
         <div class="ayuda" id="infoModelo">Puedes buscar por código o por nombre.</div>
         <button type="button" class="b-ficha oculto" id="btnFicha">Ficha técnica</button>
       </div>
+      <div class="campo oculto" id="campoOutlet"><label>Año de la unidad</label><select id="fOutlet"></select>
+        <div class="ayuda">Si la moto es 2025 o anterior, elige su año: toma el precio de outlet de este renglón de la lista.</div></div>
       <div class="fila3">
         <div class="campo"><label>Cantidad</label><input id="fCantidad" type="number" min="1" max="99" value="1"></div>
         <div class="campo" style="grid-column:span 2"><label>Categoría *</label><select id="fCategoria"></select></div>
@@ -831,7 +833,7 @@ body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "6.7", VERSION_FECHA = "12 dic 2026";
+const VERSION = "6.8", VERSION_FECHA = "27 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -986,7 +988,7 @@ function init(){
   $("fPlazo").innerHTML = PLAZOS_MSI.map(m=>`<option value="${m}">${m} meses sin intereses</option>`).join("");
   $("fPlazo").value = 12;
   pintarVendedores(true);
-  $("btnFicha").onclick = ()=>{ const m=modeloActual(); if(m) abrirFicha(m.c, m.m); };
+  $("btnFicha").onclick = ()=>{ const m=unidadActual(); if(m) abrirFichaTecnica(codigoParecido(m), m.m); };
   $("fObsequios").innerHTML = OBSEQUIOS.map((o,i)=>`<label><input type="checkbox" data-i="${i}"> ${o.n}</label>`).join("");
   pintarModelos();
 
@@ -1033,7 +1035,7 @@ async function probarRegistro(){
   }
 }
 function pintarModelos(){
-  $("listaModelos").innerHTML = MODELOS.map(m=>`<option value="${m.c}">${m.m}</option>`).join("");
+  $("listaModelos").innerHTML = MODELOS.filter(disponible).map(m=>`<option value="${m.c}">${m.m}</option>`).join("");
 }
 
 /* ═══════════ lista de precios en vivo ═══════════ */
@@ -1056,14 +1058,14 @@ function pintarEstado(){
   const m=minsDesde(ULTIMA), viejo = ORIGEN==="en vivo" && m>MIN_FRESCA;
   if(ORIGEN==="en vivo"){
     e.className = viejo?"err":"ok";
-    e.innerHTML = `<b>${MODELOS.length} modelos · lista en vivo ${viejo?"⚠":"✓"}</b><span class="cuando">Precios leídos el ${fechaHora(ULTIMA)}`+
+    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · lista en vivo ${viejo?"⚠":"✓"}</b><span class="cuando">Precios leídos el ${fechaHora(ULTIMA)}`+
       (m<1?" (hace un momento)":m<60?` (hace ${Math.round(m)} min)`:"")+`</span>`;
   } else if(ORIGEN==="guardada"){
     e.className = "err";
-    e.innerHTML = `<b>${MODELOS.length} modelos · última lectura guardada ${esDeHoy(ULTIMA)?"⚠":"✕"}</b><span class="cuando">Sin conexión · precios leídos el ${fechaHora(ULTIMA)}</span>`;
+    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · última lectura guardada ${esDeHoy(ULTIMA)?"⚠":"✕"}</b><span class="cuando">Sin conexión · precios leídos el ${fechaHora(ULTIMA)}</span>`;
   } else {
     e.className = CONFIG.URL_PRECIOS_CSV?"err":"ok";
-    e.innerHTML = `<b>${MODELOS.length} modelos · lista incluida</b><span class="cuando">`+
+    e.innerHTML = `<b>${MODELOS.filter(disponible).length} modelos${enAgencia()?" en agencia":""} · lista incluida</b><span class="cuando">`+
       (CONFIG.URL_PRECIOS_CSV?"No se pudo leer el Sheet · no se puede cotizar":"Precios en el archivo · "+CONFIG.FECHA_LISTA_INCLUIDA)+`</span>`;
   }
   c.classList.toggle("ver",viejo);
@@ -1150,20 +1152,26 @@ async function cargarPrecios(manual){
       const n = parseFloat(t);
       return isFinite(n) ? n : 0;
     };
-    const conCodigo = filas.slice(iE+1).filter(f=>(f[mapa.c]||"").trim());
+    /* v6.8: basta con el modelo. Un renglón sin código NetSuite se cotiza con
+       el nombre del modelo en lugar del código.                            */
+    const celda = (f,i) => i>=0 ? String(f[i]||"").trim() : "";
+    const conCodigo = filas.slice(iE+1).filter(f=>celda(f,mapa.c) || celda(f,mapa.m));
+    /* Columnas de outlet: las que se llaman como un año (2025, 2024…). */
+    const anios = filas[iE].map((h,i)=>({a:String(h||"").trim(), i})).filter(x=>/^20\d\d$/.test(x.a));
+    const outletDe = f => { const o={}; anios.forEach(x=>{ const v=num(f[x.i]); if(v>0) o[x.a]=v; }); return o; };
     /* Un renglón sin precio legible (celda angosta que muestra #####, texto,
        celda vacía) se descarta: ese modelo desaparecería de la lista sin que
        nadie se entere. Por eso se avisa por nombre.                        */
     const fuera = conCodigo.filter(f=>!(num(f[mapa.con])>0))
                            .map(f=>((f[mapa.m]||"").trim()||(f[mapa.c]||"").trim()));
     const nuevos = conCodigo.filter(f=>num(f[mapa.con])>0)
-      .map(f=>({m:(f[mapa.m]||"").trim(), c:(f[mapa.c]||"").trim().replace(/\s+(20\d\d)$/,"-$1"),
+      .map(f=>({m:celda(f,mapa.m)||celda(f,mapa.c), c:celda(f,mapa.c).replace(/\s+(20\d\d)$/,"-$1")||celda(f,mapa.m), out:outletDe(f),
                 pub:num(f[mapa.pub])||num(f[mapa.con]), con:num(f[mapa.con]),
                 cat:mapa.cat>=0 ? catValida(f[mapa.cat]) : ""}));
-    if(!nuevos.length) throw new Error("No encontré renglones con código y precio de contado");
+    if(!nuevos.length) throw new Error("No encontré renglones con modelo y precio de contado");
     const dups = [...new Set(nuevos.map(x=>x.c).filter((v,i,a)=>a.indexOf(v)!==i))];
     MODELOS=nuevos; ULTIMA=new Date(); ORIGEN="en vivo"; guardarCopia(); pintarModelos(); render(); pintarEstado();
-    const pegas = (dups.length?`<br>⚠ Códigos repetidos en tu hoja: <b>${dups.join(", ")}</b>`:"")+
+    const pegas = (dups.length?`<br>⚠ Modelos o códigos repetidos en tu hoja: <b>${dups.join(", ")}</b>`:"")+
       (fuera.length?`<br>⚠ Sin precio legible, <b>no aparecen en la lista</b>: <b>${fuera.join(", ")}</b>`+
                     `<br>Suele ser la columna muy angosta (se ve <b>#####</b>). Ensánchala en tu hoja.`:"");
     /* Los problemas se avisan aunque la carga haya sido automática, pero una
@@ -1216,9 +1224,69 @@ function parseCSV(txt){
 }
 
 /* ═══════════ estado ═══════════ */
-function modeloActual(){
+function modeloEscrito(){
   const v=$("fModelo").value.trim().toUpperCase();
   return MODELOS.find(m=>m.c.toUpperCase()===v||m.m.toUpperCase()===v)||null;
+}
+function modeloActual(){ const m=modeloEscrito(); return m && disponible(m) ? m : null; }
+
+/* ── v6.8: solo se cotiza lo que hay en la agencia ──
+   CONFIGURACION › ARGUMENTOS › MODELOS_EN_AGENCIA: los códigos del inventario
+   (ALPINA300/GR-2027, …) separados por coma. Se compara modelo y año, no color.
+   Si el renglón no existe o está vacío, se ofrece toda la lista de precios.   */
+let DISP_TXT = null, DISP = new Set();
+function enAgencia(){
+  const t=String(((CFG&&CFG.argumentos)||{}).MODELOS_EN_AGENCIA||"").trim();
+  if(t!==DISP_TXT){
+    DISP_TXT=t;
+    DISP=new Set(t.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).map(x=>baseModelo(x)+"|"+anioModelo(x)));
+  }
+  return DISP.size ? DISP : null;
+}
+const anioModelo = c => (String(c||"").match(/20\d\d(?=\s*$)/)||[""])[0];
+const baseModelo = c => baseCodigo(String(c||"").includes("/") ? c : String(c||"").replace(/[\s-]*20\d\d\s*$/,""));
+/** Las unidades viejas traen una P al inicio en el inventario (PSCREAMER250/GR-2023). */
+function hayEn(base, anio){ const d=enAgencia(); return !d || d.has(base+"|"+anio) || d.has("P"+base+"|"+anio); }
+const hayNormal = m => hayEn(baseModelo(m.c), anioModelo(m.c));
+/** Años de outlet que hay en la agencia. Si dos renglones traen precio para el mismo
+ *  año (Alpina 2026 y 2027), manda el más antiguo, igual que en los preciadores.  */
+function outletsDe(m){
+  const o=m.out||{}, b=baseModelo(m.c), y=anioModelo(m.c);
+  return Object.keys(o).filter(a=>hayEn(b,a) && !MODELOS.some(x=>x.out && x.out[a] && anioModelo(x.c)<y && baseModelo(x.c)===b)).sort().reverse();
+}
+const disponible = m => !enAgencia() || hayNormal(m) || outletsDe(m).length>0;
+/** v6.8: el modelo elegido, con el precio de outlet si la unidad es de un año
+ *  anterior. Conserva el código de la lista; el nombre lleva el año real.   */
+function unidadActual(){
+  const m=modeloActual(), a=$("fOutlet").value, v=m && m.out && m.out[a];
+  if(!v) return m;
+  const n = /\b20\d\d\b/.test(m.m) ? m.m.replace(/\b20\d\d\b/,"OUTLET "+a) : m.m+" OUTLET "+a;
+  return Object.assign({}, m, {m:n, con:v, outlet:a});
+}
+/** Pone los años de outlet del modelo elegido. Al cambiar de modelo vuelve a precio normal.
+ *  En outlet solo hay 3 y 6 meses sin intereses, igual que en los preciadores. */
+let OUTLET_DE = "";
+function pintarOutlet(){
+  const m=modeloActual(), s=$("fOutlet"), o=(m&&m.out)||{}, anios=m?outletsDe(m):[], normal=!m||hayNormal(m);
+  const llave = m ? m.c+JSON.stringify(o)+m.con+anios+normal : "";
+  if(llave!==OUTLET_DE){
+    const antes = OUTLET_DE.split("{")[0]===(m?m.c:"") ? s.value : "";
+    OUTLET_DE = llave;
+    const actual = m ? (m.m.match(/\b20\d\d\b/)||["Precio normal"])[0] : "";
+    s.innerHTML = (normal ? `<option value="">${actual}${m?" · "+money(m.con):""}</option>` : "")+anios.map(a=>`<option value="${a}">Outlet ${a} · ${money(o[a])}</option>`).join("");
+    s.value = anios.includes(antes) ? antes : (normal ? "" : anios[0]);
+  }
+  ver($("campoOutlet"), anios.length>0);
+  const p=$("fPlazo"), max = s.value ? 6 : 12;
+  [...p.options].forEach(x=>{ x.disabled = x.hidden = +x.value>max; });
+  if(+p.value>max) p.value = max;
+}
+/** Renglón sin código: el mismo modelo de otro año, que sí lo trae, presta categoría y ficha. */
+function codigoParecido(m){
+  if(m.c.includes("/")) return m.c;
+  const n=t=>t.toUpperCase().replace(/\b20\d\d\b/,"").replace(/\s+/g," ").trim();
+  const h=MODELOS.find(x=>x.c.includes("/") && n(x.m)===n(m.m));
+  return h ? h.c : m.c;
 }
 /** Categoría escrita en el Sheet, solo si es una de las oficiales. */
 function catValida(t){
@@ -1231,10 +1299,10 @@ function catValida(t){
    notara (una N400 salía como ADVENTURE).                                */
 function autoCategoria(){
   const m=modeloActual(); if(!m) return;
-  $("fCategoria").value = m.cat || CAT_MODELO[m.c] || CAT_MODELO[m.c.replace(/\s+(20\d\d)$/,"-$1")] || "";
+  $("fCategoria").value = m.cat || CAT_MODELO[m.c] || CAT_MODELO[m.c.replace(/\s+(20\d\d)$/,"-$1")] || CAT_MODELO[codigoParecido(m)] || "";
 }
 function datos(){
-  const m=modeloActual();
+  const m=unidadActual();
   const pago=PAGOS.find(p=>p.n===$("fPago").value)||PAGOS[0];
   const cant=Math.max(1,parseInt($("fCantidad").value)||1);
   const desc=0;
@@ -1270,6 +1338,7 @@ function datos(){
 
 /* ═══════════ pintar ═══════════ */
 function render(){
+  pintarOutlet();
   const d=datos();
   /* en financiamiento la entrega la dicta la financiera */
   const esFin = d.pago.tipo==="financiamiento";
@@ -1286,8 +1355,11 @@ function render(){
 
   $("infoModelo").innerHTML = d.m
     ? `<b>${d.m.m}</b> · lista ${money(d.m.pub)} · contado <b>${money(d.m.con)}</b>`
+    : modeloEscrito() ? `⚠ <b>${modeloEscrito().m}</b> no está en la agencia. Elige un modelo de la lista.`
     : "Puedes buscar por código o por nombre.";
-  ver($("btnFicha"), !!(d.m && fichaDe(d.m.c)));
+  { const c = d.m ? codigoParecido(d.m) : "", hay = d.m && fichaDe(c);
+    ver($("btnFicha"), !!(d.m && (hay || fotoDe(c))));
+    $("btnFicha").textContent = d.m && !hay ? "Ver foto" : "Ficha técnica"; }
 
   $("pFolio").textContent=FOLIO; $("pFecha").textContent=fecha(hoy());
   $("pVigencia").textContent=fecha(vigencia()); $("pContacto").textContent=d.contacto;
@@ -1302,7 +1374,7 @@ function render(){
   if(d.m){
     const cu = d.cant>1 ? `<div style="font-size:9px;color:#9ca3af;text-decoration:none">c/u</div>` : "";
     h+=`<tr><td class="ctr">${d.cant}</td><td>${d.categoria||"—"}</td>
-        <td><b>${d.m.c}</b><div style="font-size:9.5px;color:#9ca3af">${d.m.m}</div></td>
+        <td>${d.m.outlet || d.m.c===d.m.m ? `<b>${d.m.m}</b>` : `<b>${d.m.c}</b><div style="font-size:9.5px;color:#9ca3af">${d.m.m}</div>`}</td>
         <td class="num"><span class="tach">${money(d.m.pub)}</span>${cu}</td><td class="num"><b>${money(d.m.con)}</b>${cu}</td></tr>`;
   } else {
     h+=`<tr><td colspan="5" style="text-align:center;color:#9ca3af;padding:26px">Selecciona un modelo</td></tr>`;
@@ -1644,7 +1716,7 @@ async function enviarWhatsApp(){
 function limpiar(){
   const v=$("fVendedor").value;
   ["fNombre","fApellidos","fTel","fModelo","fObs","fContado","fEnganche","fSemanal","fSemanas"].forEach(id=>$(id).value="");
-  $("fCantidad").value=1; $("fPlazo").value=12;
+  $("fCantidad").value=1; pintarOutlet(); $("fPlazo").value=12;
   document.querySelectorAll("#fObsequios input").forEach(i=>i.checked=false);
   document.querySelectorAll(".malo").forEach(e=>e.classList.remove("malo"));
   $("fVendedor").value=v;
@@ -1696,6 +1768,7 @@ async function cargarConfig(){
     const j = await r.json();
     if(!j || !j.ok || !Array.isArray(j.usuarios) || !j.usuarios.length) throw new Error(j&&j.error||"La hoja no mandó la configuración");
     CFG = j; try{ localStorage.setItem(LLAVE_CFG, JSON.stringify(j)); }catch(e){}
+    if(INIT_HECHO){ pintarModelos(); render(); pintarEstado(); }
     aplicarConfig(); return true;
   }catch(e){ return false; }
 }
@@ -1727,6 +1800,13 @@ function fichaDe(codigo){ return urlFicha(CFG && CFG.fichas && CFG.fichas[baseCo
 /** Ficha de un cliente de Seguimiento: el servidor la manda pegada al cliente
  *  (c.ficha). Si no viene, se busca en la configuración guardada.        */
 const fichaCliente = c => c.ficha ? urlFicha(c.ficha) : fichaDe(c.codigo);
+/** v6.8: modelos sin ficha técnica todavía: se enseña su foto, rotulada como tal.
+ *  En cuanto el modelo tenga renglón en la hoja FICHAS, la ficha manda.        */
+const FOTOS_SIN_FICHA = ["AXUS200","HIPSTER200","PHANTOM200S","RUDAF4200","CROSSMAX330RALLYTRX"];
+function fotoDe(codigo){
+  let b=baseCodigo(codigo); if(!String(codigo||"").includes("/")) b=b.replace(/20\d\d$/,"");
+  return FOTOS_SIN_FICHA.includes(b) ? "fichas/FOTO-"+b+".jpg" : "";
+}
 const FICHAS_ARCH = new Map();
 function archivoFicha(url){
   if(!FICHAS_ARCH.has(url)){
@@ -1749,21 +1829,22 @@ async function compartirFicha(url, texto, tel){
       if(e && e.name==="NotAllowedError"){ toast("La ficha ya está lista: toca otra vez «Compartir ficha»."); return "reintentar"; }
     }
   }
-  const msg = (texto ? texto+"\n\n" : "")+"Ficha técnica: "+abs;
+  const msg = (texto ? texto+"\n\n" : "")+(url.includes("FOTO-") ? "Foto: " : "Ficha técnica: ")+abs;
   if(tel) window.open(`https://wa.me/52${tel}?text=${encodeURIComponent(msg)}`,"_blank");
   else if(navigator.share){ try{ await navigator.share({text:msg}); }catch(e){} }
   else { try{ await navigator.clipboard.writeText(abs); toast("Link de la ficha copiado."); }catch(e){ window.open(abs,"_blank"); } }
   return "link";
 }
-function abrirFicha(codigo, nombre){
-  const url=fichaDe(codigo); if(!url) return;
+function abrirFichaTecnica(codigo, nombre){
+  const ficha=fichaDe(codigo), url=ficha||fotoDe(codigo); if(!url) return;
+  const t = ficha ? "Ficha técnica" : "Foto", c = ficha ? "ficha" : "foto";
   archivoFicha(url).catch(()=>{});
-  abrirSheet(`<div class="cab-s"><div><h3>Ficha técnica</h3><div class="muted" style="font-size:13px">${esc(nombre||codigo)}</div></div>
+  abrirSheet(`<div class="cab-s"><div><h3>${t}</h3><div class="muted" style="font-size:13px">${esc(nombre||codigo)}</div></div>
       <button class="cerrar" data-cerrar>${SVG.x}</button></div>
-    <img class="ficha" src="${esc(url)}" alt="Ficha técnica ${esc(nombre||codigo)}">
-    <div class="pila"><button class="btn btn-acc" id="fiCompartir">Compartir ficha</button>
+    <img class="ficha" src="${esc(url)}" alt="${t} ${esc(nombre||codigo)}">
+    <div class="pila"><button class="btn btn-acc" id="fiCompartir">Compartir ${c}</button>
       <a class="btn btn-sec" style="text-align:center;text-decoration:none" href="${esc(url)}" target="_blank" rel="noopener">Ver en grande</a></div>`);
-  $("fiCompartir").onclick = ()=>compartirFicha(url, `Ficha técnica ${modeloCorto({modelo:nombre,codigo})}`);
+  $("fiCompartir").onclick = ()=>compartirFicha(url, `${t} ${modeloCorto({modelo:nombre,codigo})}`);
 }
 
 /* ═══════════ hoja inferior ═══════════ */
