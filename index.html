@@ -592,6 +592,29 @@ body{background:var(--bg);color:var(--text)}
 .tile .candado{position:absolute;top:14px;right:14px;width:22px;height:22px}
 .oculto{display:none!important}
 .banda-ver{background:var(--accent);color:#fff;text-align:center;font-size:13.5px;padding:9px 16px;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+/* ═══ Gerencia · Conversión: cotizaciones vs ventas ═══ */
+.vm .cv-per{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.vm .cv-per input{min-height:44px;max-width:190px;flex:1 1 140px}
+.vm .cv-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.vm .cv-kpis .sv-card{margin:0;padding:18px 16px}
+.vm .cv-kpis .t{font-size:13px;font-weight:700;margin-top:8px}
+.vm .cv-kpis .q{font-size:12.5px;margin-top:4px}
+.vm .cv-dist{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--chip);margin:10px 0 8px}
+.vm .cv-dist i{display:block;height:100%}
+.vm .cv-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.vm .cv-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.vm .cv-tabla{overflow-x:auto}
+.vm .cv-tabla td,.vm .cv-tabla th{white-space:nowrap;padding-left:8px;padding-right:8px}
+.vm .cv-tabla tr.tot td{font-weight:800;border-top:2px solid var(--ink-2)}
+.vm details.cv-det>summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center;gap:8px}
+.vm details.cv-det>summary::after{content:"▾";margin-left:auto;transition:transform .15s}
+.vm details.cv-det:not([open])>summary::after{transform:rotate(-90deg)}
+.vm .cv-v{border-top:1px solid var(--line);padding:10px 0;font-size:13.5px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.vm .cv-v>div:nth-child(2){text-align:right;font-weight:700}
+.vm .cv-v .c{grid-column:1/-1}
+.vm .cv-ojo{color:var(--sv-ambar);font-weight:700}
+@media(max-width:620px){.vm .cv-kpis{grid-template-columns:1fr}.vm .cv-kpis .sv-big{font-size:36px}}
+@media(max-width:620px){.vm .cv-tabla td,.vm .cv-tabla th{padding-left:3px;padding-right:3px;font-size:12px}.vm .cv-tabla th{white-space:normal;font-size:9.5px;letter-spacing:0;vertical-align:bottom}}
 /* ══════════ Diseño 2027 ══════════ Todo cuelga de html.d27: sin esa clase no cambia nada. */
 #n27,#nav27,#cap27,#banda27{display:none}
 html.d27{--line27:#dfe3ea;--tinte:#e8effe;--azul-h:#1846b8;--ok27:#14794a}
@@ -923,7 +946,7 @@ html.d27 body{background:var(--bg);color:var(--text)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "7.0", VERSION_FECHA = "27 dic 2026";
+const VERSION = "7.2", VERSION_FECHA = "28 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -2035,7 +2058,7 @@ function leerSesion(){
 }
 function guardarSesion(s){ SES=s; try{ localStorage.setItem(LLAVE_SES, JSON.stringify(s)); }catch(e){} }
 function cerrarSesion(){
-  SES=null; CLIENTES=[]; CLI_LEIDOS=0; TABLERO=null; guardarVista(null); pintarVista();
+  SES=null; CLIENTES=[]; CLI_LEIDOS=0; TABLERO=null; CONV.datos=null; CONV.rep=null; guardarVista(null); pintarVista();
   try{ localStorage.removeItem(LLAVE_SES); }catch(e){}
   pintarVendedores(); location.hash="#inicio"; ruta();
 }
@@ -2149,7 +2172,7 @@ const HERRAMIENTAS = [
   {k:"EXPEDIENTES", t:"Expedientes",  d:"Revisión de expedientes",     c:"var(--m-expedientes)", i:"exp", url:"https://jesus-trapala.github.io/expedientes-vento/"},
   {k:"PRECIADORES", t:"Preciadores",  d:"Imprimir preciadores del piso", c:"var(--m-hoy)",       i:"pre", url:"https://jesus-trapala.github.io/preciadores-vento/chalco/"},
   {k:"PLAN DICIEMBRE", t:"Plan de diciembre", d:"Qué publicar hoy, con textos listos", c:"var(--m-racha)", i:"cal", url:"plan-diciembre.html"},
-  {k:"CORTE VENTAS", t:"Corte de ventas", d:"Corte por zona con el reporte de NetSuite", c:"var(--m-corte)", i:"cor", url:"corte-ventas.html"}
+  {k:"CORTE VENTAS", t:"Corte de ventas", d:"Ventas por agencia y por día, con el reporte de NetSuite", c:"var(--m-corte)", i:"cor", url:"corte-ventas.html"}
 ];
 const RUTA_HERR = {vCot:"COTIZADOR", vSeg:"SEGUIMIENTO", vGer:"GERENCIA"};
 function permiso(k){
@@ -2158,7 +2181,7 @@ function permiso(k){
   const fila = CFG && CFG.permisos && CFG.permisos[k];
   let p = fila && fila[u.nombre];
   /* Sin la sección PERMISOS en la hoja: los mismos valores con que se crea */
-  if(!p) p = u.rol==="GERENTE" ? "SI" : ({GERENCIA:"OCULTO", EVALUACIONES:"NO", "CORTE VENTAS":"OCULTO"})[k] || "SI";
+  if(!p) p = u.rol==="GERENTE" ? "SI" : ({GERENCIA:"OCULTO", EVALUACIONES:"NO"})[k] || "SI";
   if(k==="GERENCIA" && u.rol!=="GERENTE" && p==="SI") p = "NO";         // Gerencia además pide rol de gerente
   return p;
 }
@@ -2187,7 +2210,7 @@ function abrirHerramienta(k){
   if(permiso(k)!=="SI"){ toast("No tienes permiso para usar esta herramienta. Si la necesitas, pídesela al gerente.",true); return; }
   if(x.ir){ location.hash="#"+x.ir; return; }
   const sep=x.url.includes("?")?"&":"?";
-  location.href = x.url+sep+"desde=app"+(x.conUsuario?"&usuario="+encodeURIComponent(yo().nombre.split(" ")[0]):"")
+  location.href = x.url+sep+"desde=app"+(x.k==="CORTE VENTAS" && D27 ? "&d27=1"+(prueba27()?"&prueba=2027":"") : "")+(x.conUsuario?"&usuario="+encodeURIComponent(yo().nombre.split(" ")[0]):"")
     +(x.conUsuario && esVista() ? "&vista="+encodeURIComponent(SES.nombre.split(" ")[0]) : "");
 }
 
@@ -4162,6 +4185,199 @@ async function guardarResultado(res, motivo){
   }catch(e){ toast(e.message,true); botones.forEach(b=>b.disabled=false); }
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   GERENCIA · Conversión: cotizaciones vs ventas  (requiere Apps Script v16)
+   · Lee COTIZACIONES (todo el historial) y la pestaña VENTAS. Solo gerente.
+   · Venta ↔ cotización: teléfono (10 dígitos) y, si no hay, mismo primer
+     nombre + otra palabra. La cotización debe ser del día de la venta o antes.
+   · Toda cotización cuenta aunque sea del mismo día: solo se clasifica.
+   ══════════════════════════════════════════════════════════════════ */
+const CONV = {datos:null, error:"", cargando:false, mes:"", de:"", a:"", rango:false, filtro:"todas", abierto:{}, rep:null};
+const cvNorm = s => String(s==null?"":s).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const CV_PART = new Set("DE DEL LA LAS LOS EL Y SAN SR SRA SRTA".split(" "));   // no cuentan como coincidencia
+const cvPal = s => cvNorm(s).split(" ").filter(w=>w.length>1 && !CV_PART.has(w));
+/** Últimos 10 dígitos; vacío si está incompleto o es de relleno (5555555555). */
+const cvTel = s => { const t=soloDig(String(s==null?"":s)).slice(-10); return t.length===10 && !/^(\d)\1+$/.test(t) ? t : ""; };
+const cvBase = c => String(c||"").split("/")[0].toUpperCase().replace(/[.\s]/g,"");
+const cvNomMoto = m => cvNorm(m).replace(/ 20\d\d$/,"").replace(/ /g,"");
+const CV_CRED = [["VENTO VELOZ","VELOZ"],["MOTO VELOZ","VELOZ"],["VENTO CREDIT","VENTO CREDIT"],["MAXIKASH","MAXIKASH"],["GALGO","GALGO"],["ATRATO","ATRATO"],["COPPEL","COPPEL"]];
+function cvForma(f){ const x=cvNorm(f), c=CV_CRED.find(([k])=>x.includes(k)); return c ? c[1] : /MESES|MSI/.test(x) ? "MSI" : "CONTADO"; }
+const cvCredito = f => !["MSI","CONTADO"].includes(cvForma(f));
+const cvFin = v => cvNorm(v.cliente).startsWith("FINANCIERA");   // segunda factura de la misma moto, a nombre de la financiera
+const cvDias = (a,b) => Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a.slice(0,10)+"T00:00:00Z"))/864e5);
+
+/** Cruza todas las ventas con todas las cotizaciones. No cambia los datos que recibe. */
+function cvCruzar(cots, ventas){
+  const C = cots.filter(c=>c.fecha).map(c=>({...c, t:cvTel(c.tel), w:cvPal(c.nombre), vendio:false}));
+  const porTel={}, porNom={};
+  C.forEach(c=>{ if(c.t) (porTel[c.t]=porTel[c.t]||[]).push(c); if(c.w.length>1) (porNom[c.w[0]]=porNom[c.w[0]]||[]).push(c); });
+  const vistos=new Set(), V=[]; let sinFecha=cots.length-C.length;
+  ventas.forEach(v=>{
+    if(cvFin(v) || (v.doc && vistos.has(v.doc))) return;
+    if(v.doc) vistos.add(v.doc);
+    if(!v.fecha){ sinFecha++; return; }
+    const t=cvTel(v.tel), w=cvPal(v.cliente), antes=c=>c.fecha.slice(0,10)<=v.fecha;
+    const pt=t?(porTel[t]||[]).filter(antes):[];
+    const pn=w.length>1?(porNom[w[0]]||[]).filter(c=>antes(c) && c.w.slice(1).some(x=>w.indexOf(x,1)>0)):[];
+    pt.concat(pn).forEach(c=>{ c.vendio=true; });
+    const cand=pt.length?pt:pn, q=cand.reduce((m,c)=>!m||c.fecha>m.fecha?c:m,null), s={...v, q, via:pt.length?"tel":pn.length?"nombre":""};
+    if(q){
+      s.dias=cvDias(q.fecha,v.fecha);
+      s.otraMoto=!cand.some(c=>cvBase(c.codigo)===cvBase(v.modelo) || (cvNomMoto(v.modelo) && cvNomMoto(c.modelo)===cvNomMoto(v.modelo)));
+      s.otraForma=!cand.some(c=>cvForma(c.forma)===cvForma(v.forma));
+      s.dudosa=s.via==="nombre" && s.otraMoto;
+    }
+    V.push(s);
+  });
+  return {C, V, sinFecha};
+}
+function cvResumen(V, C){
+  const con=V.filter(v=>v.q), suma=con.reduce((s,v)=>s+v.dias,0);
+  return {ventas:V.length, con:con.length, cots:C.length, conv:C.filter(c=>c.vendio).length, dias:con.length?suma/con.length:null,
+    d0:con.filter(v=>v.dias===0).length, d7:con.filter(v=>v.dias>0&&v.dias<8).length, dm:con.filter(v=>v.dias>7).length};
+}
+const cvQuien = (v, ases) => { const p=cvNorm(v).split(" ")[0]; const a=ases.find(n=>cvNorm(n).split(" ")[0]===p); return a?pila(a):"Otros"; };
+function cvPeriodo(){
+  if(CONV.rango && CONV.de && CONV.a) return CONV.de<=CONV.a ? [CONV.de,CONV.a] : [CONV.a,CONV.de];
+  const [y,m]=CONV.mes.split("-").map(Number); return [CONV.mes+"-01", CONV.mes+"-"+p2(new Date(y,m,0).getDate())];
+}
+const cvF = iso => { const [y,m,d]=iso.slice(0,10).split("-").map(Number); return fechaCorta(new Date(y,m-1,d)); };
+const cvD = x => x==null ? "—" : (Math.round(x*10)/10).toLocaleString("es-MX");
+
+async function cargarConv(forzar){
+  if(!SES || SES.rol!=="GERENTE" || esVista() || CONV.cargando || (CONV.datos && !forzar)) return;
+  CONV.cargando=true; CONV.error=""; pintarConv();
+  try{ const j=await api("conversion"); CONV.datos={cots:j.cotizaciones||[], ventas:j.ventas||[]}; }
+  catch(e){ CONV.error=/desconocida/i.test(e.message)?"Falta pegar el Apps Script v16 para ver este panel.":e.message; }
+  CONV.cargando=false; pintarConv();
+}
+function cvTabla(titulo, filas){
+  return `<table class="sv-table"><thead><tr><th>${titulo}</th><th>Ventas</th><th>Con cotiz.</th><th>%</th><th>Cotiz.</th><th>% conv.</th><th>Días prom.</th></tr></thead><tbody>
+    ${filas.map(([k,r,cls])=>`<tr${cls?` class="${cls}"`:""}><td>${esc(k)}</td><td>${r.ventas}</td><td>${r.con}</td><td>${pct(r.con,r.ventas)}</td><td>${r.cots}</td><td>${pct(r.conv,r.cots)}</td><td>${cvD(r.dias)}</td></tr>`).join("")}</tbody></table>`;
+}
+const CV_FILTROS = [["todas","Todas",()=>true],["antes","✅ 1+ días antes",v=>v.q&&v.dias>0],["mismo","⏱ Mismo día",v=>v.q&&v.dias===0],
+  ["otra","🔄 Otra moto o pago",v=>v.q&&(v.otraMoto||v.otraForma)],["sin","❌ Sin cotización",v=>!v.q],["duda","⚠️ Por revisar",v=>v.dudosa]];
+function cvVenta(v){
+  const est=!v.q?"❌ Sin cotización":(v.dias===0?"⏱ Mismo día":`✅ ${v.dias} día${v.dias===1?"":"s"} antes`);
+  const otra=v.q&&(v.otraMoto||v.otraForma) ? `<div>🔄 Cotizada con ${v.otraMoto&&v.otraForma?"otra moto y otra forma de pago":v.otraMoto?"otra moto":"otra forma de pago"}</div>` : "";
+  return `<div class="cv-v"><div><b>${esc(tc(v.cliente||"Sin nombre"))}</b></div><div>${est}</div>
+    <div class="c sv-muted">${cvF(v.fecha)} · ${esc(v.doc||"sin documento")} · ${esc(v.vendedor?tc(v.vendedor):"Sin vendedor")} · ${esc(v.modelo||"sin modelo")} · ${esc(tc(v.forma||"sin forma de pago"))}</div>
+    ${v.q?`<div class="c sv-muted">Cotización ${cvF(v.q.fecha)} · ${esc(tc(v.q.nombre))} · ${esc(v.q.modelo)} · ${esc(tc(v.q.forma))} · ${esc(pila(v.q.vendedor))} · por ${v.via==="tel"?"teléfono":"nombre"}${otra}${v.dudosa?`<div class="cv-ojo">⚠️ Solo coincide el nombre y la moto es otra: puede ser otra persona</div>`:""}</div>`:""}</div>`;
+}
+function cvReporte(){
+  const r=CONV.rep;
+  return `<details class="sv-card cv-det" data-cv="rep"${CONV.abierto.rep||r?" open":""}><summary>Cargar reporte NetSuite</summary>
+    <div class="sv-muted" style="margin:6px 0 10px">Elige el Excel «Detalle de ventas por cliente». Solo se agregan a la pestaña VENTAS las motos de 25 Chalco que no estén.</div>
+    <input type="file" id="cvArchivo" accept=".xlsx" style="width:100%;min-height:44px"${r&&r.cargando?" disabled":""}>
+    ${r&&r.cargando?`<div class="sv-muted" style="margin-top:8px">${esc(r.cargando)}</div>`:""}
+    ${r&&r.error?`<div class="sv-alert" style="margin:10px 0 0">${esc(r.error)}</div>`:""}
+    ${r&&r.filas?`<div style="margin-top:10px;font-size:14px"><b>${r.nuevas.length} venta${r.nuevas.length===1?"":"s"} por agregar</b>
+        <div class="sv-muted">${r.filas.length} motos de Chalco en el reporte · ${r.filas.length-r.nuevas.length} ya estaban en VENTAS${r.fin?` · ${r.fin} factura${r.fin===1?"":"s"} a financieras no se toman (son la misma moto)`:""}</div></div>
+      ${r.nuevas.length?`<button type="button" class="sv-act" id="cvAgregar" style="background:var(--sv-azul);width:100%;margin-top:10px"${r.cargando?" disabled":""}>Agregar a VENTAS</button>`:""}`:""}</details>`;
+}
+function pintarConv(){
+  const el=$("convCuerpo"); if(!el) return;
+  if(!CONV.mes) CONV.mes=$("gerMes").value||mesActual();
+  const [de,a]=cvPeriodo();
+  const per=`<div class="cv-per">${CONV.rango
+      ? `<input type="date" id="cvDe" aria-label="Desde" value="${de}"><input type="date" id="cvA" aria-label="Hasta" value="${a}">`
+      : `<input type="month" id="cvMes" aria-label="Mes" value="${CONV.mes}">`}
+    <button type="button" class="btn btn-sec btn-chico" id="cvRango">${CONV.rango?"Ver por mes":"Rango de fechas"}</button></div>`;
+  if(!CONV.datos){
+    el.innerHTML = CONV.error ? `<div class="sv-aviso">${esc(CONV.error)} <button type="button" class="btn btn-sec btn-chico" id="cvReintentar">↻ Reintentar</button></div>` : `<div class="sv-muted">Cargando…</div>`;
+    return;
+  }
+  const X=cvCruzar(CONV.datos.cots, CONV.datos.ventas), en=f=>{ const d=f.slice(0,10); return d>=de && d<=a; };
+  const V=X.V.filter(v=>en(v.fecha)).sort((x,y)=>y.fecha<x.fecha?-1:y.fecha>x.fecha?1:0), C=X.C.filter(c=>en(c.fecha));
+  const R=cvResumen(V,C), ases=asesores(), filas=[];
+  [...new Set(ases.map(pila)),"Otros"].forEach(k=>{
+    const r=cvResumen(V.filter(v=>cvQuien(v.vendedor,ases)===k), C.filter(c=>cvQuien(c.vendedor,ases)===k));
+    filas.push([k,r]);
+  });
+  filas.push(["Total",R,"tot"]);
+  const tipo=[["Crédito",true],["Contado",false]].map(([k,b])=>[k,cvResumen(V.filter(v=>cvCredito(v.forma)===b), C.filter(c=>cvCredito(c.forma)===b))]).concat([["Total",R,"tot"]]);
+  const dudas=V.filter(v=>v.dudosa).length, dist=[["Mismo día",R.d0,"var(--sv-ambar)"],["1 a 7 días",R.d7,"var(--sv-azul)"],["Más de 7 días",R.dm,"var(--sv-morado)"]];
+  const fil=(CV_FILTROS.find(f=>f[0]===CONV.filtro)||CV_FILTROS[0]), lista=V.filter(fil[2]);
+  const sinVentas=!CONV.datos.ventas.length;
+  el.innerHTML = per + (CONV.error?`<div class="sv-aviso">${esc(CONV.error)}</div>`:"")
+    + (sinVentas?`<div class="sv-aviso">La pestaña VENTAS está vacía. Carga el reporte de NetSuite para ver los porcentajes.</div>`:!V.length?`<div class="sv-aviso">No hay ventas capturadas en este periodo.</div>`:"")
+    + `<div class="cv-kpis">
+      <div class="sv-card"><div class="sv-big">${pct(R.con,R.ventas)}</div><div class="t">Ventas con cotización</div><div class="sv-muted q">${R.con} de ${R.ventas} ventas</div><div class="sv-muted q">Mide la disciplina de registro</div></div>
+      <div class="sv-card"><div class="sv-big">${V.length?pct(R.conv,R.cots):"—"}</div><div class="t">Cotizaciones que terminan en venta</div><div class="sv-muted q">${R.conv} de ${R.cots} cotizaciones</div><div class="sv-muted q">Mide la calidad del registro</div></div>
+      <div class="sv-card"><div class="sv-big">${cvD(R.dias)}</div><div class="t">Días promedio entre cotizar y vender</div><div class="sv-muted q">Solo ventas con cotización</div></div></div>`
+    + (R.con?`<div class="sv-card"><div class="sv-sec">¿Cuándo se cotizó?</div><div class="cv-dist">${dist.map(([k,n,c])=>n?`<i style="width:${n*100/R.con}%;background:${c}"></i>`:"").join("")}</div>
+      <div class="cv-ley">${dist.map(([k,n,c])=>`<span><i style="background:${c}"></i>${k} <b>${n}</b> (${pct(n,R.con)})</span>`).join("")}</div></div>`:"")
+    + (R.con && R.d0/R.con>.6?`<div class="sv-alert">⚠️ La mayoría se cotiza el día de la venta: revisar si hay seguimiento o solo registro al facturar</div>`:"")
+    + (dudas?`<div class="sv-aviso">${dudas} de las ${R.con} ventas con cotización solo coincide${dudas===1?"":"n"} por nombre y con otra moto. Revísalas en el detalle, en «Por revisar».</div>`:"")
+    + `<details class="sv-card cv-det" data-cv="tab"${CONV.abierto.tab===false?"":" open"}><summary>Por vendedor y forma de pago</summary><div class="cv-tabla">${cvTabla("Vendedor",filas)}<div style="height:14px"></div>${cvTabla("Tipo",tipo)}</div>
+      <div class="sv-muted" style="margin-top:8px">Las ventas van con quien vendió; las cotizaciones, con quien cotizó. Crédito: Vento Veloz, Vento Credit, Maxikash, Galgo, Atrato y Coppel Pay.</div></details>
+    <details class="sv-card cv-det" data-cv="det"${CONV.abierto.det?" open":""}><summary>Detalle de ventas · ${V.length}</summary>
+      <div class="sv-chips" style="margin:10px 0 4px">${CV_FILTROS.map(([k,t,f])=>`<button type="button" data-cvf="${k}"${k===fil[0]?' class="on"':""}>${t} · ${V.filter(f).length}</button>`).join("")}</div>
+      ${lista.length?lista.map(cvVenta).join(""):`<div class="sv-muted" style="padding:10px 0">Ninguna.</div>`}</details>`
+    + cvReporte()
+    + (X.sinFecha?`<div class="sv-muted">${X.sinFecha} ${X.sinFecha===1?"renglón":"renglones"} sin fecha válida no se cuenta${X.sinFecha===1?"":"n"}.</div>`:"");
+}
+
+/** Lee las filas del reporte (arreglo de arreglos) y deja solo las motos vendidas de 25 Chalco. */
+function cvLeerFilas(rows){
+  const n=s=>cvNorm(s), ie=rows.findIndex(r=>r.some(c=>n(c)==="NUMERO DE DOCUMENTO"));
+  if(ie<0) throw new Error("No es el reporte «Detalle de ventas por cliente»: no encontré los encabezados.");
+  const h=rows[ie].map(n), col=(...t)=>{ for(const x of t){ const i=h.indexOf(n(x)); if(i>=0) return i; } return -1; };
+  const I={doc:col("Número de documento"), cant:col("Cantidad"), dep:col("Departamento: Nombre","Departamento"), fecha:col("Fecha"), nota:col("Nota"), cli:col("Nombre de la empresa"),
+    tel:col("Número de teléfono"), ven:col("Representante de ventas principal: ID","Representante de ventas principal"), mod:col("Artículo: Nombre","Artículo"), forma:col("Términos: Nombre","Forma de Pago")};
+  const T={doc:"Número de documento",cant:"Cantidad",dep:"Departamento",fecha:"Fecha",nota:"Nota",cli:"Nombre de la empresa",tel:"Número de teléfono",ven:"Representante de ventas principal",mod:"Artículo",forma:"Términos"};
+  const falta=Object.keys(I).filter(k=>I[k]<0).map(k=>T[k]); if(falta.length) throw new Error("Al reporte le falta: "+falta.join(", ")+".");
+  const fecha=v=>{ if(typeof v==="number"){ const d=new Date(Math.round((Math.floor(v)-25569)*864e5)); return d.toISOString().slice(0,10); }
+    const m=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m?m[3]+"-"+p2(m[2])+"-"+p2(m[1]):""; };
+  const filas=[], vistos=new Set(); let fin=0;
+  rows.slice(ie+1).forEach(r=>{
+    const doc=String(r[I.doc]||"").trim().toUpperCase(), nota=n(r[I.nota]);
+    if(!/^J\d{5,}$/.test(doc) || Number(r[I.cant])!==1 || !/(^|[^0-9])25 CHALCO/.test(n(r[I.dep])) || !nota.includes("VENTO") || !/TIPO\s*:/i.test(String(r[I.nota]))) return;
+    const x={doc, fecha:fecha(r[I.fecha]), cliente:String(r[I.cli]||"").trim(), tel:soloDig(String(r[I.tel]||"")).slice(-10), vendedor:String(r[I.ven]||"").trim(), modelo:String(r[I.mod]||"").trim(), forma:String(r[I.forma]||"").trim()};
+    if(cvFin(x)){ fin++; return; }
+    if(!x.fecha || vistos.has(doc)) return;
+    vistos.add(doc); filas.push(x);
+  });
+  return {filas, fin};
+}
+async function cvLeerArchivo(file){
+  CONV.rep={cargando:"Leyendo el reporte… puede tardar medio minuto."}; pintarConv();
+  try{
+    await cargarXLSX();
+    await new Promise(r=>setTimeout(r,30));
+    const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:"array"}), {filas,fin}=cvLeerFilas(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:true}));
+    if(!filas.length) throw new Error("El reporte no trae motos vendidas de 25 Chalco.");
+    const ya=new Set(CONV.datos.ventas.map(v=>v.doc));
+    CONV.rep={filas, fin, nuevas:filas.filter(f=>!ya.has(f.doc))};
+  }catch(e){ CONV.rep={error:e.message}; }
+  pintarConv();
+}
+async function cvAgregar(){
+  const r=CONV.rep; if(!r || !r.nuevas || !r.nuevas.length || r.cargando) return;
+  r.cargando="Guardando en VENTAS…"; r.error=""; pintarConv();
+  try{
+    const j=await api("cargarVentas",{filas:r.nuevas});
+    toast(j.nuevas+" venta"+(j.nuevas===1?"":"s")+" agregada"+(j.nuevas===1?"":"s")+" a VENTAS."); CONV.rep=null; await cargarConv(true);
+  }catch(e){ r.cargando=""; r.error=e.message; pintarConv(); }
+}
+function instalarConv(){
+  const v=$("vGer");
+  v.addEventListener("click",e=>{
+    const f=e.target.closest("[data-cvf]"); if(f){ CONV.filtro=f.dataset.cvf; pintarConv(); return; }
+    if(e.target.closest("#cvRango")){ if(!CONV.rango) [CONV.de,CONV.a]=cvPeriodo(); CONV.rango=!CONV.rango; pintarConv(); return; }
+    if(e.target.closest("#cvReintentar")) cargarConv(true);
+    if(e.target.closest("#cvAgregar")) cvAgregar();
+  });
+  v.addEventListener("change",e=>{
+    const t=e.target;
+    if(t.id==="gerMes"){ CONV.mes=t.value; CONV.rango=false; pintarConv(); }
+    else if(t.id==="cvMes"){ CONV.mes=t.value||mesActual(); pintarConv(); }
+    else if(t.id==="cvDe" || t.id==="cvA"){ if(t.value) CONV[t.id==="cvDe"?"de":"a"]=t.value; pintarConv(); }
+    else if(t.id==="cvArchivo" && t.files[0]) cvLeerArchivo(t.files[0]);
+  });
+  v.addEventListener("toggle",e=>{ const k=e.target.dataset && e.target.dataset.cv; if(k) CONV.abierto[k]=e.target.open; },true);
+}
+
 /* ═══════════ gerencia ═══════════ */
 let TABLERO = null;
 async function cargarGerencia(forzar){
@@ -4353,8 +4569,10 @@ function pintarGerencia(){
   $("gerCuerpo").innerHTML =
     bloque("hoy", "1 · Hoy", htmlGerHoy(reales)) +
     bloque("mes", "2 · El mes", htmlGerMes(reales, mesSel, motivos)) +
+    (esVista() ? "" : bloque("conv", "📊 Conversión: cotizaciones vs ventas", '<div id="convCuerpo"></div>')) +
     bloque("herr", "3 · Herramientas", htmlGerHerramientas(mesSel) + cruceHTML) +
     bloque("det", "4 · Detalle", detalleHTML);
+  pintarConv(); cargarConv(false);
 }
 async function accionGerencia(accion, datos, boton){
   if(boton) boton.disabled=true;
@@ -4391,7 +4609,7 @@ function revisar27(){
   D27=on; document.documentElement.classList.toggle("d27",on);
   if(on) $("av27").appendChild($("aviso")); else document.querySelector("#btnLimpiar").closest(".panel").appendChild($("aviso"));
 }
-const LEE27 = ["login","clientes","historial","tablero","ventas"];
+const LEE27 = ["login","clientes","historial","tablero","ventas","conversion"];
 const bloquea27 = accion => prueba27() && D27 && !LEE27.includes(accion);
 
 const MAY27 = /^(LED|TRX|GTS|RT|SX|XT|SR|II|III|ZX|DS|CUS|[A-Z]\d|\d.*)$/;
@@ -4665,7 +4883,8 @@ async function arrancar(){
     const c=CLIENTES.find(x=>String(x.fila)===b.dataset.wa); if(c) abrirMensaje(c);
   });
   $("gerMes").addEventListener("change",()=>cargarGerencia(false));
-  $("gerRecargar").onclick=()=>cargarGerencia(true);
+  $("gerRecargar").onclick=()=>{ cargarConv(true); cargarGerencia(true); };
+  instalarConv();
   $("gerCuerpo").addEventListener("click",e=>{
     if(e.target.closest("#btnCruzar")) return accionGerencia("cruzar",{},e.target.closest("#btnCruzar"));
     const bd=e.target.closest("[data-dia]");
