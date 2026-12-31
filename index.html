@@ -1001,7 +1001,7 @@ html.d27{--sombra-mos:none;--f-num:var(--f-titulo)}
    ══════════════════════════════════════════════════════════════════ */
 /* MENOR sube con ajustes y correcciones; MAYOR cuando cambian columnas
    de la hoja, formas de pago o secciones completas.                    */
-const VERSION = "7.3", VERSION_FECHA = "28 dic 2026";
+const VERSION = "7.4", VERSION_FECHA = "31 dic 2026";
 const CONFIG = {
   URL_GUARDADO: "https://script.google.com/macros/s/AKfycbwpwfk__fzINCd7YkKh6g-nsjXjowrxNcc8QhfYxRfAVUVERDg-GBP4o3wBAbX3TV4C/exec",
   URL_PRECIOS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRAYyFDR-SuEWqeqEix6dolJF4ad1raaVZR64l-0P26StX09XXEUMY6-eYZKm97MKR77MVytt3fGZ2h/pub?gid=394431904&single=true&output=csv",
@@ -4640,7 +4640,7 @@ async function accionGerencia(accion, datos, boton){
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   DISEÑO 2027 · se activa solo el 1 de enero de 2027
+   DISEÑO 2027 · se activa solo el 31 de diciembre de 2026
    · Es otra cara del mismo cotizador: escribe en los campos de siempre (fModelo,
      fPago…) y usa sus mismas funciones (datos, valida, enviarWhatsApp, guardar).
    · Para regresar al diseño anterior sin publicar: CONFIGURACION › ARGUMENTOS ›
@@ -4648,7 +4648,7 @@ async function accionGerencia(accion, datos, boton){
    · Antes de esa fecha solo lo ve el gerente, con ?prueba=2027 en la dirección, y
      en esa vista no se guarda nada en la hoja.
    ══════════════════════════════════════════════════════════════════ */
-const FECHA27 = new Date(2027,0,1);
+const FECHA27 = new Date(2026,11,31);
 const SIN27 = ["PRECIADORES","PLAN DICIEMBRE"];   // ya no salen en el inicio nuevo
 const FOTOS27 = new Set("ALPINA300 ASTRO150 ATOM200 ATOM20170 AXUS170 AXUS200 BLAST125 COLT300 CORSEL300 COUGAR250 CROSSMAX170 CROSSMAX220 CROSSMAX220L CROSSMAX250L CROSSMAX300RALLYTRX CROSSMAX330RALLYTRX CYCLONE210 DAKAR250S DAKAR330 FALKON250Z3 GLADIATOR20020 GTSPRO300 HIPSTER170 HIPSTER200 HYPER310 INTREPIDSX125 LITHIUM220 M1200 M2200 NEVADA300 NITROX250T3 NITROX300T3 NITROX330 ONYX250 OVNI170 OVNI200 OVNITRACK170 OVNITRACK200 PHANTOM170S PHANTOM200S RAMBLER125 RAPID125RT REPTILE200XT REX350 REX550 ROCKETMAN300PL RUDAF4170 RUDAF4200 RYDER220 SCREAMER300 SCREAMERSPORTIVO300 SPECTRA125 SPIRIT170 SPIRIT200 STORM20300 STREETROD170 STREETROD200 TERRADS170 TERRADS200 THRILLER250 THUNDER300S TORNADO300 WORKMAN190 WORKMAN250 XPLOR190 XPLOR220 XPRESS170 YUMA250".split(" "));
 let D27 = false;
